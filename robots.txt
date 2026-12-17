@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 사이트맵
+Sitemap: https://songiknowucan-dotcom.github.io/wealth-calculator/sitemap.xml
