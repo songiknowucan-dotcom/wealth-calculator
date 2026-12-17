@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마이너스 통장 상환 vs 투자 손익분기 계산기 | 재테크 계산소</title>
+<meta name="description" content="마이너스 통장 잔액·금리·매월 여유자금을 넣으면 갚는 것과 투자하는 것 중 어느 쪽이 몇 개월째부터 유리한지, 투자가 이기려면 필요한 손익분기 수익률을 바로 계산합니다. 연금저축·IRP·고향사랑기부 세액공제의 확정 수익률 비교까지 한 화면에서. 회원가입·개인정보 입력 없이 무료.">
+<meta name="keywords" content="마이너스 통장 계산기, 마이너스통장 이자 계산, 마이너스 통장 갚기, 대출 상환 vs 투자, 손익분기 수익률, 중도상환수수료 계산기, 고향사랑기부 계산기, 연말정산 절세 계산기, 세액공제 수익률, 연금저축 IRP 세액공제">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#3182f6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="마이너스 통장 상환 vs 투자 손익분기 계산기">
+<meta property="og:description" content="갚는 것과 투자하는 것, 몇 개월째부터 이득일까? 손익분기 수익률과 36개월 차이를 계산하고, 절세 계좌의 확정 수익률과 나란히 비교하세요. 무료, 회원가입 없음.">
+<meta property="og:site_name" content="재테크 계산소">
+<meta property="og:image" content="https://songiknowucan-dotcom.github.io/wealth-calculator/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="마이너스 통장 상환 vs 투자 손익분기 계산기">
+<meta property="og:url" content="https://songiknowucan-dotcom.github.io/wealth-calculator/loan-vs-invest.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://songiknowucan-dotcom.github.io/wealth-calculator/og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233182f6'/%3E%3Cpath d='M24 66l14-16 12 10 16-22' stroke='white' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://songiknowucan-dotcom.github.io/wealth-calculator/loan-vs-invest.html">
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-1669409135982699">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1669409135982699" crossorigin="anonymous"></script>
+<style>
+/* ============================================================
+   재테크 계산소 — 단일 파일 앱 (외부 라이브러리 없음)
+   구성: 디자인 토큰 → 레이아웃 → 컴포넌트 → 반응형 → 인쇄
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f2f4f6; --surface:#ffffff; --surface-2:#f7f9fb;
+  --ink:#191f28; --ink-2:#4e5968; --ink-3:#8b95a1; --line:#e5e8eb;
+  --brand:#3182f6; --brand-ink:#1b64da; --brand-weak:#e8f3ff;
+  --mint:#00b894; --mint-weak:#e6faf4; --amber:#f5a623; --amber-weak:#fff7e6;
+  --red:#f04452; --red-weak:#ffeeef;
+  --r-lg:22px; --r-md:14px; --r-sm:10px;
+  --sh:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+  --sh-sm:0 1px 3px rgba(16,24,40,.06);
+  --max:1180px;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  font-size:16px;line-height:1.6;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.3;letter-spacing:-.03em}
+p{margin:0}
+a{color:var(--brand-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ── 헤더 ───────────────────────────────────────────── */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:var(--ink);letter-spacing:-.04em}
+.brand:hover{text-decoration:none}
+.brand .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(140deg,var(--brand),#4f9cff);display:grid;place-items:center;flex:0 0 auto}
+.head-nav{display:flex;gap:4px;margin-left:auto}
+.head-nav a{font-size:14px;font-weight:600;color:var(--ink-2);padding:8px 11px;border-radius:9px}
+.head-nav a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+@media(max-width:720px){.head-nav a{padding:8px 7px;font-size:13px}.head-nav a.opt{display:none}}
+
+/* ── 히어로 ─────────────────────────────────────────── */
+.hero{padding:44px 0 26px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--brand-weak);color:var(--brand-ink);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(0,184,148,.18)}
+.hero h1{font-size:clamp(25px,4.3vw,44px);font-weight:800;margin:18px 0 12px;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero .sub{color:var(--ink-2);font-size:clamp(15px,1.7vw,17px);max-width:680px;word-break:keep-all}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink-2);box-shadow:var(--sh-sm)}
+.chip b{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15px;transition:transform .12s ease, background .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-ink);text-decoration:none}
+.btn-ghost{background:var(--surface);color:var(--ink);box-shadow:var(--sh-sm)}
+.btn-ghost:hover{background:var(--surface-2);text-decoration:none}
+.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}
+
+/* ── 광고 슬롯 (AdSense) ─────────────────────────────── */
+.ad-slot{margin:22px 0}
+.ad-box{border:1px dashed #cfd6de;border-radius:var(--r-md);background:repeating-linear-gradient(45deg,#fbfcfd,#fbfcfd 10px,#f7f9fb 10px,#f7f9fb 20px);color:var(--ink-3);font-size:12px;text-align:center;padding:16px 12px;min-height:96px;display:grid;place-items:center;gap:4px}
+.ad-box span{font-weight:700;letter-spacing:.02em}
+.ad-box small{font-size:11px;color:#a8b1bd}
+
+/* ── 섹션 ───────────────────────────────────────────── */
+.section{padding:34px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(21px,2.6vw,27px);font-weight:800;word-break:keep-all}
+.section-head p{color:var(--ink-2);font-size:14.5px;margin-top:6px;max-width:720px}
+.h2-step{display:flex;align-items:center;gap:10px}
+.step{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--brand-weak);color:var(--brand-ink);font-size:13px;font-weight:800;flex:0 0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh)}
+
+/* ── 계산기 레이아웃 ─────────────────────────────────── */
+.calc-grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;align-items:start}
+.calc-grid > *{min-width:0}
+@media(max-width:960px){.calc-grid{grid-template-columns:1fr}}
+.panel{padding:22px}
+.panel.sticky{position:sticky;top:78px}
+@media(max-width:960px){.panel.sticky{position:static}}
+
+/* ── 폼 ─────────────────────────────────────────────── */
+.segmented{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:5px}
+.segmented button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font-size:13px;font-weight:700;color:var(--ink-3);line-height:1.35;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.segmented button small{display:block;font-weight:600;color:var(--ink-3);font-size:11px}
+.segmented button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--sh-sm)}
+.segmented button[aria-pressed="true"] small{color:var(--ink-2)}
+.field{margin-top:18px}
+.field:first-child{margin-top:0}
+.field > label,.field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.field-label b{color:var(--ink)}
+.hint{font-weight:500;color:var(--ink-3);font-size:12px}
+.input-row{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;transition:border .15s, background .15s}
+.input-row:focus-within{border-color:var(--brand);background:#fff}
+.input-row input{flex:1;min-width:0;border:0;background:transparent;font-size:17px;font-weight:800;color:var(--ink);outline:0;padding:0;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.input-row .unit{font-size:13px;font-weight:700;color:var(--ink-3);flex:0 0 auto}
+input[type=range]{width:100%;margin:10px 0 2px;accent-color:var(--brand);height:22px;display:block}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:-2px;gap:6px}
+.ticks span:nth-child(2){text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chips button{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.chips button:hover{border-color:var(--brand);color:var(--brand-ink)}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.switch .txt{font-size:13.5px;font-weight:700}
+.switch .txt small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px;margin-top:1px}
+.toggle{position:relative;width:46px;height:27px;flex:0 0 auto}
+.toggle input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;z-index:2}
+.toggle span.sl{position:absolute;inset:0;background:#d5dbe1;border-radius:999px;transition:background .18s}
+.toggle span.sl::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .18s}
+.toggle input:checked + span.sl{background:var(--brand)}
+.toggle input:checked + span.sl::after{transform:translateX(19px)}
+select{width:100%;appearance:none;background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b95a1' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 13px center;border:1px solid var(--line);border-radius:12px;padding:12px 34px 12px 13px;font-size:14px;font-weight:600;color:var(--ink)}
+select:focus{outline:0;border-color:var(--brand);background-color:#fff}
+.disclosure{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:0 13px;margin-top:14px}
+.disclosure summary{list-style:none;cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2);padding:11px 0;display:flex;justify-content:space-between}
+.disclosure summary::-webkit-details-marker{display:none}
+.disclosure summary::after{content:"+";color:var(--ink-3);font-weight:700}
+.disclosure[open] summary::after{content:"–"}
+.disclosure .body{padding:0 0 12px;font-size:13px;color:var(--ink-2)}
+.disclosure .body .field:first-child{margin-top:4px}
+
+/* ── 결과 패널 ──────────────────────────────────────── */
+.result-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.01em}
+.result-main{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:2px}
+.result-main .won{font-size:.5em;font-weight:800;color:var(--ink-2);margin-left:4px;letter-spacing:0}
+.result-sub{color:var(--ink-2);font-size:13.5px;margin-top:6px}
+.badge{display:flex;flex-direction:column;gap:3px;padding:11px 14px;border-radius:var(--r-md);background:var(--surface-2);border:1px dashed var(--line);min-width:158px}
+.badge .tag{font-size:11px;font-weight:800;color:var(--brand-ink);background:var(--brand-weak);padding:4px 8px;border-radius:6px;align-self:flex-start}
+.badge p{font-size:12px;color:var(--ink-2);margin:0}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+@media(max-width:560px){.kpi-strip{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--surface-2);border-radius:var(--r-md);padding:13px 14px}
+.kpi .k-l{font-size:12px;font-weight:600;color:var(--ink-3)}
+.kpi .k-v{font-size:18px;font-weight:800;margin-top:3px;letter-spacing:-.03em}
+.kpi .k-v small{font-size:12px;font-weight:700;color:var(--ink-3);margin-left:2px}
+.bar-wrap{margin-top:22px}
+.bar-head{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink-3);margin-bottom:7px}
+.bar{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),#5aa9ff);transition:width .35s ease}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.table-wrap{overflow-x:auto;margin-top:18px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+@media(max-width:560px){
+  table{font-size:12px}
+  th,td{padding:9px 3px;white-space:normal}
+  th:first-child,td:first-child{width:38%;word-break:keep-all}
+  .kpi-strip .kpi:last-child{grid-column:1 / -1}
+}
+caption{text-align:left;font-size:12.5px;color:var(--ink-3);font-weight:600;padding-bottom:6px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--ink-3);font-weight:700;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{font-weight:800;background:var(--surface-2)}
+.notice{display:flex;gap:9px;border-radius:var(--r-md);padding:12px 14px;font-size:13px;line-height:1.55;margin-top:14px}
+.notice b{font-weight:800}
+.notice.info{background:var(--brand-weak);color:#154a9e}
+.notice.warn{background:var(--amber-weak);color:#8a5a00}
+.notice.ok{background:var(--mint-weak);color:#0a6b57}
+.notice .ico{flex:0 0 auto;font-weight:800}
+
+/* ── 추천 리스트 ─────────────────────────────────────── */
+.todos{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.todos li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-sm);padding:11px 12px;line-height:1.55}
+.todos li .n{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--ink-3);margin-top:2px}
+.todos li b{color:var(--ink)}
+
+/* ── 차트 ───────────────────────────────────────────── */
+.chart-card{padding:18px 16px 12px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;padding:0 4px}
+.chart-head h3{font-size:15px;font-weight:800}
+.chart-head span{font-size:12px;color:var(--ink-3)}
+svg.chart{width:100%;height:auto;overflow:visible}
+.chart text{font-family:inherit;font-size:11.5px;fill:var(--ink-3)}
+.chart .axis{stroke:var(--line)}
+.chart .gl{stroke:#eef1f5}
+.chart .val-line{fill:none;stroke:var(--brand);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.chart .pri-line{fill:none;stroke:#9aa5b1;stroke-width:1.8;stroke-dasharray:5 4}
+.chart .goal-line{stroke:var(--mint);stroke-width:1.6;stroke-dasharray:4 4}
+.chart .dot{fill:#fff;stroke:var(--brand);stroke-width:2.5}
+.chart .bar-i{fill:var(--mint)}
+.chart .bar-i.alt{fill:#8fd8c7}
+.two-charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:820px){.two-charts{grid-template-columns:1fr}}
+
+/* ── 제휴/추천 ──────────────────────────────────────── */
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+@media(max-width:880px){.picks{grid-template-columns:1fr}}
+.pick{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-sm)}
+.pick .tag{align-self:flex-start;font-size:11px;font-weight:800;color:var(--brand-ink);background:var(--brand-weak);padding:4px 8px;border-radius:6px}
+.pick h3{font-size:16px;font-weight:800}
+.pick p{font-size:13px;color:var(--ink-2);flex:1}
+.pick .go{font-size:13px;font-weight:800;color:var(--brand-ink)}
+.affiliate-note{margin-top:14px;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+
+/* ── 기준표 / FAQ ───────────────────────────────────── */
+.table-plain{font-size:13px}
+.table-plain th,.table-plain td{text-align:left;white-space:normal;padding:11px 12px;vertical-align:top}
+.table-plain td:first-child{font-weight:700;color:var(--ink);width:34%}
+.table-plain tr:nth-child(even) td{background:var(--surface-2)}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:0 16px;box-shadow:var(--sh-sm)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:14.5px;padding:15px 22px 15px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:13px;font-size:18px;color:var(--ink-3);font-weight:600}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 0 16px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.faq .a p + p{margin-top:8px}
+
+/* ── 푸터 ───────────────────────────────────────────── */
+.site-foot{margin-top:40px;border-top:1px solid var(--line);background:#fff}
+.foot-in{padding:28px 0 40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3);line-height:1.7}
+.foot-in a{color:var(--ink-2);font-weight:600}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+.disclaimer{font-size:12px;color:var(--ink-3);line-height:1.7;margin-top:16px;background:var(--surface-2);border-radius:var(--r-md);padding:14px 16px}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt18{margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  .site-head,.ad-slot,.hero-cta,.picks,.site-foot,.btn,.hero-chips{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .calc-grid{grid-template-columns:1fr!important;gap:10px}
+  #tax-form,#div-form{display:none!important}
+  details.disclosure{display:none!important}
+  .hero{padding:0 0 10px}
+  .hero h1{font-size:20pt}
+  .hero .sub{display:none}
+  .section{padding:10px 0}
+  .print-head{display:block!important}
+  .two-charts{grid-template-columns:1fr 1fr;gap:8px}
+  @page{margin:12mm}
+}
+.print-head{display:none;font-size:9.5pt;color:#8b95a1;border-bottom:1px solid #e5e8eb;padding-bottom:6px;margin-bottom:10px}
+/* ── 이 페이지 전용 ─────────────────────────────────── */
+.two-tables{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:880px){.two-tables{grid-template-columns:1fr}}
+.diff-pos{color:#00a184}
+.diff-neg{color:var(--red)}
+.badge.tone-pos{background:var(--mint-weak);border:1px solid #bfe9dc}
+.badge.tone-neg{background:var(--red-weak);border:1px solid #f7c9cd}
+.badge.tone-pos .tag{background:#fff;color:#0a6b57}
+.badge.tone-neg .tag{background:#fff;color:#a8232e}
+.badge.tone-flat{background:var(--surface-2);border:1px dashed var(--line)}
+.chart .b-pos{fill:#00b894}
+.chart .b-neg{fill:#f04452}
+.chart .zero{stroke:#c3cad2;stroke-width:1.2}
+.chart .be-line{stroke:var(--brand);stroke-width:1.4;stroke-dasharray:5 4}
+.chart .v-lab{font-size:11px;font-weight:700;fill:var(--ink-3)}
+.legend .sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.rank{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}
+.rank li{display:flex;align-items:center;gap:10px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 12px;font-size:13.5px}
+.rank .pos{flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--ink-2)}
+.rank .nm{flex:1;min-width:0;font-weight:700;color:var(--ink);line-height:1.45}
+.rank .nm small{display:block;font-weight:500;color:var(--ink-3);font-size:11.5px}
+.rank .vl{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rank .vl small{display:block;font-weight:600;color:var(--ink-3);font-size:10.5px;text-align:right}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:5px;background:var(--brand-weak);color:var(--brand-ink);margin-left:5px;vertical-align:middle}
+.pill.warn{background:var(--amber-weak);color:#8a5a00}
+.pill.mute{background:#eef1f5;color:var(--ink-2)}
+.row-hl td{background:var(--brand-weak)!important;font-weight:700}
+.panel h3.pt{font-size:15.5px;font-weight:800;margin-bottom:4px}
+@media print{
+  #vs-form,#lock-form,.js-noprint{display:none!important}
+  .two-tables{grid-template-columns:1fr 1fr;gap:8px}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "마이너스 통장 상환 vs 투자 손익분기 계산기",
+      "url": "https://songiknowucan-dotcom.github.io/wealth-calculator/loan-vs-invest.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "마이너스 통장 잔액과 금리, 매월 여유자금을 입력하면 대출 상환과 투자 중 어느 쪽이 유리한지, 투자가 이기려면 필요한 손익분기 수익률이 몇 %인지 계산합니다.",
+      "publisher": { "@type": "Organization", "name": "재테크 계산소", "url": "https://songiknowucan-dotcom.github.io/wealth-calculator/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "재테크 계산소", "item": "https://songiknowucan-dotcom.github.io/wealth-calculator/" },
+        { "@type": "ListItem", "position": 2, "name": "마이너스 통장 상환 vs 투자", "item": "https://songiknowucan-dotcom.github.io/wealth-calculator/loan-vs-invest.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "마이너스 통장 이자는 어떻게 계산되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "마이너스 통장 이자는 실제 사용한 잔액에 하루 단위(1/365)로 붙습니다. 연 5.5%면 3,000만원을 하루 쓰는 데 4,521원, 30일이면 13만 5,600원 정도입니다. 한 달에 하루만 쓰고 바로 갚아도 그 하루치 이자는 나가고, 잔액이 0원이면 이자도 0원입니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "마이너스 통장은 갚는 게 항상 유리한가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "대출금리와 세후 기대수익률을 비교해야 합니다. 갚으면 대출금리만큼 이자 부담이 확정으로 줄지만, 투자 수익은 보장되지 않고 세금과 수수료가 붙습니다. 잔액 3,000만원·연 5.5%, 월 50만원, 36개월 조건에서 세전 7% 투자(세후 약 5.9%)는 36개월 뒤 약 16만원 앞섭니다. 차이가 작다면 원금 손실 위험과 심리적 부담을 함께 보세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "손익분기 수익률은 어떻게 구하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "세금을 뗀 뒤의 수익률이 대출금리와 같아지는 지점입니다. 간단히는 대출금리 ÷ (1 − 세율)이고, 연 5.5%·세율 15.4%면 약 6.5%입니다. 이 계산기는 수익에 세금을 한 번에 물리는 방식과 매월 복리, 중도상환수수료까지 반영해 실제 기간 기준으로 다시 구합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "고향사랑기부 10만원이 왜 수익률 130%인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "10만원 이하 기부는 낸 금액 전액이 세액공제되어 10만원을 돌려받고(소득세 90,909원+지방소득세 9,091원), 기부액의 30%인 3만원어치 답례품이 따로 붙습니다. 13만원을 받는 셈이라 기부액 대비 130%입니다. 그해 결정세액이 10만원 이상 남아 있어야 하고, 주민등록상 거주하는 지방자치단체에는 기부할 수 없습니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="index.html">
+      <span class="mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 16l4.5-5 3.5 3L20 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      재테크 계산소
+    </a>
+    <nav class="head-nav" aria-label="주요 메뉴">
+      <a href="index.html#tax">절세 계산기</a>
+      <a href="loan-vs-invest.html" aria-current="page" style="color:var(--ink);background:var(--surface-2)">대출 vs 투자</a>
+      <a href="index.html#dividend" class="opt">배당 시뮬레이터</a>
+      <a href="#faq" class="opt">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap"><div class="print-head" id="print-head">재테크 계산소 · 마이너스 통장 상환 vs 투자 계산 결과</div></div>
+
+  <!-- ══════════════ 히어로 ══════════════ -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>2026.12.17 기준 · 마이너스 통장·신용대출 공통</span>
+      <h1>마이너스 통장, <em>갚는 게 이득</em>일까<br><em>투자</em>가 이득일까</h1>
+      <p class="sub">잔액과 금리, 매월 넣을 수 있는 금액을 넣으면 <b>몇 개월째부터 투자가 유리해지는지</b>와 <b>투자가 이기려면 필요한 손익분기 수익률</b>을 계산합니다. 세금·중도상환수수료까지 반영하고, 연금저축·고향사랑기부의 <b>확정 수익률</b>과도 나란히 놓고 봅니다. 입력한 값은 브라우저 밖으로 나가지 않습니다.</p>
+      <div class="hero-chips">
+        <span class="chip">손익분기 <b>6.3%</b> 이상이면 투자 우위</span>
+        <span class="chip">3,000만원 하루 이자 <b>4,521원</b></span>
+        <span class="chip">연금저축 확정 <b>16.5%</b></span>
+        <span class="chip">고향사랑 10만원 <b>130%</b></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#vs">내 손익분기 계산하기</a>
+        <a class="btn btn-ghost" href="#locked">확정 수익률 비교</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- ── 광고 슬롯: 상단 (AdSense) ─────────────────────────────
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1669409135982699"
+              data-ad-slot="4444444444" data-ad-format="auto" data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ───────────────────────────────────────────────────────────── -->
+    <div class="ad-slot ad-slot-top" aria-hidden="true">
+      <div class="ad-box"><span>광고 영역 · 상단</span><small>Google AdSense 슬롯 (data-ad-slot="4444444444")</small></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 1. 손익분기 계산기 ══════════════ -->
+  <section class="section" id="vs">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="h2-step"><span class="step">1</span><span>마이너스 통장 상환 vs 투자 손익분기</span></h2>
+          <p>같은 돈을 <b>대출을 갚는 데 쓰는 경우</b>와 <b>투자하는 경우</b>를 같은 기간만큼 굴려서, 마지막에 남는 재산이 얼마나 다른지 계산합니다. 이자와 세금은 양쪽 모두 실제로 나가는 돈으로 넣었습니다.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <!-- 입력 -->
+        <form class="card panel" id="vs-form" onsubmit="return false">
+          <div class="field">
+            <label for="in-debt">마이너스 통장 잔액 <span class="hint" id="debt-hint">하루 이자 4,521원</span></label>
+            <div class="input-row">
+              <input id="in-debt" type="text" inputmode="numeric" autocomplete="off" value="3,000" class="js-vs" data-k="debt" data-dec="0" aria-describedby="debt-hint">
+              <span class="unit">만원</span>
+            </div>
+            <input type="range" class="js-vs-range" data-k="debt" min="0" max="20000" step="100" value="3000" aria-label="대출 잔액 슬라이더">
+            <div class="ticks"><span>0</span><span>1억</span><span>2억</span></div>
+          </div>
+
+          <div class="field">
+            <label for="in-rate">대출 금리 (연) <span class="hint">약정서의 금리를 넣으세요</span></label>
+            <div class="input-row">
+              <input id="in-rate" type="text" inputmode="decimal" autocomplete="off" value="5.5" class="js-vs" data-k="rate" data-dec="1">
+              <span class="unit">%</span>
+            </div>
+            <input type="range" class="js-vs-range" data-k="rate" min="0" max="20" step="0.1" value="5.5" aria-label="대출 금리 슬라이더">
+            <div class="chips">
+              <button type="button" class="js-vs-quick" data-k="rate" data-v="4.5">4.5%</button>
+              <button type="button" class="js-vs-quick" data-k="rate" data-v="5.5">5.5%</button>
+              <button type="button" class="js-vs-quick" data-k="rate" data-v="6.5">6.5%</button>
+              <button type="button" class="js-vs-quick" data-k="rate" data-v="7.5">7.5%</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-cash">매월 여유자금 <span class="hint">갚거나 투자할 수 있는 돈</span></label>
+            <div class="input-row">
+              <input id="in-cash" type="text" inputmode="numeric" autocomplete="off" value="50" class="js-vs" data-k="cash" data-dec="0">
+              <span class="unit">만원</span>
+            </div>
+            <input type="range" class="js-vs-range" data-k="cash" min="0" max="500" step="10" value="50" aria-label="매월 여유자금 슬라이더">
+            <div class="ticks"><span>0</span><span>250만</span><span>500만</span></div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">비교 기간</span>
+            <div class="segmented" role="group" aria-label="비교 기간 선택">
+              <button type="button" class="js-months" data-m="12" aria-pressed="false">12개월</button>
+              <button type="button" class="js-months" data-m="24" aria-pressed="false">24개월</button>
+              <button type="button" class="js-months" data-m="36" aria-pressed="true">36개월</button>
+              <button type="button" class="js-months" data-m="60" aria-pressed="false">60개월</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-ret">투자 기대수익률 (연, 세전) <span class="hint" id="ret-hint">세후 약 5.9%</span></label>
+            <div class="input-row">
+              <input id="in-ret" type="text" inputmode="decimal" autocomplete="off" value="7.0" class="js-vs" data-k="ret" data-dec="1">
+              <span class="unit">%</span>
+            </div>
+            <input type="range" class="js-vs-range" data-k="ret" min="0" max="20" step="0.1" value="7" aria-label="투자 기대수익률 슬라이더">
+            <div class="chips">
+              <button type="button" class="js-vs-quick" data-k="ret" data-v="5">5%</button>
+              <button type="button" class="js-vs-quick" data-k="ret" data-v="7">7%</button>
+              <button type="button" class="js-vs-quick" data-k="ret" data-v="10">10%</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">투자 수익에 붙는 세율 <span class="hint">수익에 한 번 물립니다</span></span>
+            <div class="segmented segmented-tax" role="group" aria-label="투자 수익 세율 선택">
+              <button type="button" class="js-taxrate" data-t="15.4" aria-pressed="true">일반<small>15.4%</small></button>
+              <button type="button" class="js-taxrate" data-t="9.9" aria-pressed="false">ISA<small>9.9%</small></button>
+              <button type="button" class="js-taxrate" data-t="0" aria-pressed="false">비과세<small>0%</small></button>
+            </div>
+            <p class="hint mt8" id="tax-hint">일반 계좌의 배당·이자는 15.4%가 떼어집니다. ISA는 200만원 초과분에 9.9%, 연금계좌는 지금 떼지 않고 나중에 연금소득세로 냅니다.</p>
+          </div>
+
+          <details class="disclosure">
+            <summary>중도상환수수료 · 세부 설정</summary>
+            <div class="body">
+              <div class="field">
+                <label for="in-fee">중도상환수수료율 <span class="hint">마이너스 통장은 보통 0%</span></label>
+                <div class="input-row">
+                  <input id="in-fee" type="text" inputmode="decimal" autocomplete="off" value="0.0" class="js-vs" data-k="fee" data-dec="1">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <p class="hint mt8">갚는 금액에 이 수수료율을 적용해 상환 전략의 비용으로 넣습니다. 신용대출은 약정 기간 안에 갚으면 1% 안팎이 붙는 상품이 많으니 약정서를 확인하세요.</p>
+            </div>
+          </details>
+        </form>
+
+        <!-- 결과 -->
+        <div>
+          <div class="card panel">
+            <div class="result-top">
+              <div style="min-width:0">
+                <div class="result-label" id="vs-horizon">36개월 뒤 두 전략의 차이</div>
+                <div class="result-main num" id="vs-diff">—</div>
+                <div class="result-sub" id="vs-diff-sub">—</div>
+              </div>
+              <div class="badge" id="vs-badge">
+                <span class="tag" id="vs-tag">계산 중</span>
+                <p id="vs-tag-desc">—</p>
+              </div>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi"><div class="k-l">갚을 때 아끼는 이자</div><div class="k-v num" id="vs-saved">—</div></div>
+              <div class="kpi"><div class="k-l">투자 세후 수익</div><div class="k-v num" id="vs-gain">—</div></div>
+              <div class="kpi"><div class="k-l">손익분기</div><div class="k-v num" id="vs-be">—</div></div>
+            </div>
+
+            <div id="vs-notices"></div>
+          </div>
+
+          <div class="card chart-card" style="margin-top:18px">
+            <div class="chart-head">
+              <h3>월별 누적 차이 (투자 − 상환)</h3>
+              <span>단위 만원 · 초록은 투자 유리, 빨강은 갚는 게 유리</span>
+            </div>
+            <svg class="chart" id="chart-diff" viewBox="0 0 560 260" role="img" aria-label="월별 누적 차이 막대 그래프"></svg>
+            <div class="legend">
+              <span><i class="sw" style="background:#00b894"></i>투자 유리</span>
+              <span><i class="sw" style="background:#f04452"></i>갚는 게 유리</span>
+              <span><i class="sw" style="background:#3182f6"></i>손익분기 지점</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-tables">
+        <div class="card panel">
+          <h3 class="pt">연도별로 보면</h3>
+          <p class="hint">12개월 단위로 끊어 본 누적 결과입니다. 기간이 길수록 차이가 벌어지거나 줄어듭니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>기간</th><th>갚을 때 이자</th><th>투자할 때 이자</th><th>투자 자산</th><th>차이</th></tr>
+              </thead>
+              <tbody id="vs-year-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <h3 class="pt">기대수익률을 바꿔 보면</h3>
+          <p class="hint">다른 조건은 그대로 두고 수익률만 바꾼 결과입니다. 내 대출금리가 몇 % 수익률과 맞먹는지 감이 옵니다.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>세전 수익률</th><th>세후</th><th id="vs-sens-head">36개월 차이</th><th>유리한 쪽</th></tr>
+              </thead>
+              <tbody id="vs-sens-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 2. 확정 수익률 비교 ══════════════ -->
+  <section class="section" id="locked">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="h2-step"><span class="step">2</span><span>확정 수익률 비교 — 절세 계좌 vs 대출 상환</span></h2>
+          <p>투자는 수익률이 정해져 있지 않지만, <b>세액공제와 이자 절감은 금액이 확정</b>입니다. 올해 넣을 수 있는 절세 항목의 환급액을 계산해 <b>납입액 대비 수익률</b>로 바꾸고, 위에서 넣은 대출금리와 나란히 놓습니다.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <form class="card panel" id="lock-form" onsubmit="return false">
+          <div class="field">
+            <span class="field-label">귀속 연도 <span class="hint">규정이 다릅니다</span></span>
+            <div class="segmented" role="group" aria-label="귀속 연도 선택">
+              <button type="button" class="js-lock-year" data-y="2026" aria-pressed="true">2026년 귀속</button>
+              <button type="button" class="js-lock-year" data-y="2027" aria-pressed="false">2027년 귀속</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="in-salary">총급여 <span class="hint" id="salary-hint">공제율 16.5%</span></label>
+            <div class="input-row">
+              <input id="in-salary" type="text" inputmode="numeric" autocomplete="off" value="5,000" class="js-lock" data-k="salary" data-dec="0">
+              <span class="unit">만원</span>
+            </div>
+            <input type="range" class="js-lock-range" data-k="salary" min="0" max="15000" step="100" value="5000" aria-label="총급여 슬라이더">
+            <div class="ticks"><span>0</span><span>7,500만</span><span>1억 5,000만</span></div>
+          </div>
+
+          <div class="field">
+            <label for="in-pension">연금저축 납입 <span class="hint">한도 600만</span></label>
+            <div class="input-row">
+              <input id="in-pension" type="text" inputmode="numeric" autocomplete="off" value="600" class="js-lock" data-k="pension" data-dec="0">
+              <span class="unit">만원</span>
+            </div>
+            <input type="range" class="js-lock-range" data-k="pension" min="0" max="1800" step="50" value="600" aria-label="연금저축 납입 슬라이더">
+          </div>
+
+          <div class="field">
+            <label for="in-irp">IRP·퇴직연금 납입 <span class="hint">합산 900만까지</span></label>
+            <div class="input-row">
+              <input id="in-irp" type="text" inputmode="numeric" autocomplete="off" value="300" class="js-lock" data-k="irp" data-dec="0">
+              <span class="unit">만원</span>
+            </div>
+            <input type="range" class="js-lock-range" data-k="irp" min="0" max="1800" step="50" value="300" aria-label="IRP 납입 슬라이더">
+          </div>
+
+          <div class="field">
+            <label for="in-conv">ISA 만기 전환액 <span class="hint">10%·최대 300만 한도</span></label>
+            <div class="input-row">
+              <input id="in-conv" type="text" inputmode="numeric" autocomplete="off" value="0" class="js-lock" data-k="conv" data-dec="0">
+              <span class="unit">만원</span>
+            </div>
+            <input type="range" class="js-lock-range" data-k="conv" min="0" max="5000" step="100" value="0" aria-label="ISA 만기 전환액 슬라이더">
+          </div>
+
+          <div class="field">
+            <label for="in-home">고향사랑기부액 <span class="hint" id="home-hint">10만원 이하 100%</span></label>
+            <div class="input-row">
+              <input id="in-home" type="text" inputmode="numeric" autocomplete="off" value="10" class="js-lock" data-k="home" data-dec="0">
+              <span class="unit">만원</span>
+            </div>
+            <input type="range" class="js-lock-range" data-k="home" min="0" max="500" step="10" value="10" aria-label="고향사랑기부액 슬라이더">
+            <div class="chips">
+              <button type="button" class="js-lock-quick" data-k="home" data-v="10">10만</button>
+              <button type="button" class="js-lock-quick" data-k="home" data-v="20">20만</button>
+              <button type="button" class="js-lock-quick" data-k="home" data-v="50">50만</button>
+              <button type="button" class="js-lock-quick" data-k="home" data-v="100">100만</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="switch">
+              <span class="txt">청년(만 15~34세)
+                <small>2027년 납입분부터 IRP 15%</small>
+              </span>
+              <label class="toggle">
+                <input type="checkbox" class="js-lock" data-k="youth" aria-label="청년 여부">
+                <span class="sl"></span>
+              </label>
+            </div>
+          </div>
+
+          <details class="disclosure">
+            <summary>올해 예상 결정세액 (선택)</summary>
+            <div class="body">
+              <div class="field">
+                <label for="in-decision">결정세액 <span class="hint">0이면 한도 없음</span></label>
+                <div class="input-row">
+                  <input id="in-decision" type="text" inputmode="numeric" autocomplete="off" value="0" class="js-lock" data-k="decision" data-dec="0">
+                  <span class="unit">만원</span>
+                </div>
+              </div>
+              <p class="hint mt8">세액공제는 '내야 할 세금'에서 빼는 방식이라, 남은 세금보다 공제액이 크면 그만큼만 돌려받습니다. 다른 공제를 다 적용한 뒤의 결정세액을 넣어 보세요.</p>
+            </div>
+          </details>
+        </form>
+
+        <div>
+          <div class="card panel">
+            <div class="result-top">
+              <div style="min-width:0">
+                <div class="result-label">올해 돌려받는 세금 (지방소득세 포함)</div>
+                <div class="result-main num"><span id="lock-total">0</span><span class="won">원</span></div>
+                <div class="result-sub" id="lock-sub">—</div>
+              </div>
+              <div class="badge">
+                <span class="tag" id="lock-rate-tag">즉시 수익률 0%</span>
+                <p id="lock-rate-desc">납입액 대비 환급액</p>
+              </div>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi"><div class="k-l">연금계좌 환급</div><div class="k-v num" id="lock-pension">—</div></div>
+              <div class="kpi"><div class="k-l">고향사랑기부 환급</div><div class="k-v num" id="lock-home">—</div></div>
+              <div class="kpi"><div class="k-l">대출금리 대비</div><div class="k-v num" id="lock-mult">—</div></div>
+            </div>
+
+            <div id="lock-notices"></div>
+
+            <div class="table-wrap">
+              <table>
+                <caption>항목별 계산 (원 단위 반올림)</caption>
+                <thead>
+                  <tr><th>항목</th><th>납입</th><th>공제 대상</th><th>환급액</th><th>수익률</th></tr>
+                </thead>
+                <tbody id="lock-rows"></tbody>
+                <tfoot><tr><td>합계</td><td id="lock-sum-pay">—</td><td>—</td><td id="lock-sum-credit">—</td><td id="lock-sum-rate">—</td></tr></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="card panel" style="margin-top:18px">
+            <h3 class="pt">오늘 기준 확정 수익률 순위</h3>
+            <p class="hint">위 계산기와 이 계산기의 값을 그대로 줄 세웠습니다. 확정은 금액이 정해진 것, 기대는 가정값입니다.</p>
+            <ul class="rank" id="rank-list"></ul>
+            <p class="hint mt12">세액공제는 <b>환급이라는 확정 수익</b>이지만 연금계좌는 55세까지 묶이고, 중도해지하면 16.5% 기타소득세가 붙습니다. 고향사랑기부 답례품은 현금이 아니라 지역 상품권·포인트로만 씁니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">
+      <div class="ad-box"><span>광고 영역 · 중간</span><small>Google AdSense 슬롯 (data-ad-slot="5555555555")</small></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 3. 마이너스 통장 이자 구조 ══════════════ -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>마이너스 통장 이자는 이렇게 붙습니다</h2>
+          <p>약정 한도가 아니라 <b>실제로 쓴 잔액</b>에, <b>하루 단위</b>로 이자가 붙습니다. 이 구조를 알면 "잠깐 썼는데 이자가 왜 이렇게 나오지"가 풀립니다.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid" style="grid-template-columns:1fr 1fr">
+        <div class="card panel">
+          <h3 class="pt">하루 이자 = 잔액 × 금리 ÷ 365</h3>
+          <p class="hint">연 5.5% 기준, 하루 쓴 금액에 붙는 이자입니다. 주말·공휴일에도 똑같이 셉니다.</p>
+          <div class="table-wrap">
+            <table class="table-plain">
+              <tbody>
+                <tr><td>500만원</td><td>753원</td></tr>
+                <tr><td>1,000만원</td><td>1,507원</td></tr>
+                <tr><td>2,000만원</td><td>3,014원</td></tr>
+                <tr><td>3,000만원</td><td>4,521원</td></tr>
+                <tr><td>5,000만원</td><td>7,534원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="notice info" style="margin-top:16px">
+            <span class="ico">i</span>
+            <div>3,000만원을 한 달(30일) 쓰면 이자는 약 <b>13만 5,600원</b>. 같은 돈을 연 5% 적금에 넣어 한 달에 받는 이자(약 12만 3,000원)보다 많습니다. <b>빌린 돈의 금리가 내가 굴리는 돈의 금리보다 높으면, 갚는 쪽이 자동으로 이깁니다.</b></div>
+          </div>
+        </div>
+
+        <div class="card panel">
+          <h3 class="pt">통장에 새겨 둘 세 가지</h3>
+          <div class="todos">
+            <li><span class="n">1</span><div><b>쓰지 않은 날은 0원.</b> 잔액이 0이면 이자도 0입니다. 한도를 잡아 두는 것만으로는 비용이 들지 않습니다.</div></li>
+            <li><span class="n">2</span><div><b>하루만 써도 하루치.</b> 월 단위로 반올림하지 않습니다. 급여일 전 며칠만 당겨 써도 그만큼 붙습니다.</div></li>
+            <li><span class="n">3</span><div><b>이자 결제일이 따로 있습니다.</b> 보통 매월 약정일이고, 그날 통장 잔액에서 자동이체됩니다. 잔액이 부족하면 연체가 아니라 다음 결제일에 밀려 붙습니다(상품별로 다름).</div></li>
+          </div>
+          <div class="notice warn" style="margin-top:14px">
+            <span class="ico">!</span>
+            <div>마이너스 통장 한도는 <b>신용점수와 소득</b>으로 다시 심사됩니다. 한도를 오래 비워 두면 유지되지만, 해지했다가 다시 만들면 한도가 줄어들 수 있습니다. 갚기 전에 다른 비상금 통로가 있는지 확인하세요.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 4. 판단 기준 ══════════════ -->
+  <section class="section" id="judge">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>그래서 어느 쪽을 고를까</h2>
+          <p>계산 결과가 애매할 때 실제로 갈리는 기준입니다. 숫자가 비슷하면 마음이 편한 쪽을 고르는 것도 합리적인 선택입니다.</p>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <div class="table-wrap">
+          <table class="table-plain">
+            <thead><tr><th>상황</th><th>유리한 쪽</th><th>이유</th></tr></thead>
+            <tbody>
+              <tr><td>대출금리 &gt; 세후 기대수익률</td><td><b>갚기</b></td><td>이자 절감은 세금도 수수료도 없는 확정 수익입니다. 투자로 그만큼 벌려면 더 높은 수익률이 필요합니다.</td></tr>
+              <tr><td>대출금리 &lt; 세후 기대수익률, 10년 이상</td><td><b>투자</b></td><td>기간이 길수록 복리 차이가 커집니다. 다만 수익률이 매년 같지는 않습니다.</td></tr>
+              <tr><td>1~2년 안에 목돈이 필요</td><td><b>갚기·현금</b></td><td>주식은 필요한 시점에 -20%일 수 있습니다. 기간이 짧으면 확정 금리가 유리합니다.</td></tr>
+              <tr><td>변동금리·금리 상승기</td><td><b>갚기</b></td><td>금리가 오르면 대출 비용만 올라갑니다. 투자 수익률은 자동으로 따라 오르지 않습니다.</td></tr>
+              <tr><td>결정세액이 남아 있음</td><td><b>절세 계좌 먼저</b></td><td>연금저축·IRP 16.5%, 고향사랑기부 10만원 130%는 대출금리보다 훨씬 높은 확정 수익입니다.</td></tr>
+              <tr><td>손실을 견디기 어려움</td><td><b>갚기</b></td><td>투자 손실 -30%를 버티지 못해 중간에 팔면, 계산상 유리했던 조건도 의미가 없어집니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="notice info" style="margin-top:18px">
+          <span class="ico">i</span>
+          <div><b>순서를 정하면 이렇습니다.</b> ① 결정세액이 남아 있다면 연금저축·IRP·고향사랑기부로 <b>확정 16.5~130%</b>를 먼저 챙기고 → ② 금리가 높은 대출부터 갚고 → ③ 남는 돈을 투자합니다. 카드 할부·현금서비스처럼 금리가 두 자리인 빚은 비교 대상도 없이 먼저 갚는 게 맞습니다.</div>
+        </div>
+
+        <div class="disclaimer">
+          <b>꼭 확인하세요.</b> 이 계산기는 참고용이며 투자·세무 자문이 아닙니다. 투자 수익률은 매년 같지 않고 원금 손실이 날 수 있습니다. 대출 이자는 실제로는 일 단위로 계산되고, 금리는 변동될 수 있으며, 중도상환수수료·인지세·근저당 설정 비용 등 상품별 비용은 반영되지 않았습니다. 세액공제는 결정세액 한도와 부양가족·카드·의료비 등 다른 공제에 따라 달라집니다. 신고 전 홈택스와 금융사 약정서를 확인하세요.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 5. FAQ ══════════════ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head"><div><h2>자주 묻는 질문</h2></div></div>
+      <div class="faq">
+        <details>
+          <summary>마이너스 통장 이자는 어떻게 계산되나요?</summary>
+          <div class="a">
+            <p>실제 사용한 잔액에 <b>하루 단위(1/365)</b>로 붙습니다. 연 5.5%면 3,000만원을 하루 쓰는 데 4,521원, 30일이면 약 13만 5,600원입니다.</p>
+            <p>한 달에 하루만 쓰고 바로 갚아도 그 하루치 이자는 나가고, 잔액이 0원이면 이자도 0원입니다. 약정 한도 전체에 이자가 붙는다는 오해가 많은데, 한도는 말 그대로 쓸 수 있는 최대 금액일 뿐입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>마이너스 통장을 갚는 게 항상 유리한가요?</summary>
+          <div class="a">
+            <p>아닙니다. <b>대출금리와 세후 기대수익률</b>을 비교해야 합니다. 갚으면 대출금리만큼 이자 부담이 확정으로 줄지만, 투자 수익은 보장되지 않고 세금과 수수료가 붙습니다.</p>
+            <p>기본값(잔액 3,000만원·연 5.5%, 월 50만원, 36개월)에서는 세전 7% 투자(세후 약 5.9%)가 36개월 뒤 약 16만원 앞섭니다. 3년을 굴려 겨우 16만원 차이라면, 원금 손실과 심리적 부담을 감안해 갚는 쪽을 택하는 사람이 많습니다. 계산기는 그 판단의 재료일 뿐입니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>손익분기 수익률은 어떻게 구하나요?</summary>
+          <div class="a">
+            <p>세금을 뗀 뒤의 수익률이 대출금리와 같아지는 지점입니다. 간단히는 <b>대출금리 ÷ (1 − 세율)</b>이고, 연 5.5%·세율 15.4%면 6.5%입니다.</p>
+            <p>이 계산기는 수익에 세금을 한 번에 물리는 방식과 매월 복리, 중도상환수수료까지 반영해 실제 기간 기준으로 다시 구합니다. 그래서 기본값에서는 6.3%로 조금 낮게 나옵니다. 기간이 짧으면 손익분기 수익률은 더 높아집니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>투자 수익률이 대출금리보다 높으면 무조건 투자가 유리한가요?</summary>
+          <div class="a">
+            <p>아닙니다. ① <b>세금</b> — 표시되는 수익률은 보통 세전입니다. 일반 계좌는 15.4%, 해외주식 양도차익은 22%가 빠집니다. ② <b>수수료</b> — 펀드·ETF 운용보수와 거래 수수료가 매년 수익률을 깎습니다.</p>
+            <p>③ <b>기간</b> — 1년 안에 돈이 필요하면 손실 구간에서 팔 수 있습니다. ④ <b>변동성</b> — 평균 7%는 좋은 해 +20%, 나쁜 해 -15%의 평균입니다. 대출 이자는 매달 확정으로 나가지만 투자 수익은 그렇지 않습니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>고향사랑기부 10만원이 왜 수익률 130%인가요?</summary>
+          <div class="a">
+            <p>10만원 이하 기부는 낸 금액 전액이 세액공제되어 10만원을 돌려받고(소득세 90,909원 + 지방소득세 9,091원), 기부액의 30%인 3만원어치 답례품이 따로 붙습니다. 13만원을 받는 셈이라 기부액 대비 130%입니다.</p>
+            <p>조건이 있습니다. ① 그해 결정세액이 10만원 이상 남아 있어야 하고, ② 주민등록상 거주하는 광역·기초자치단체에는 기부할 수 없습니다. 20만원을 넘기면 초과분 공제율이 16.5%로 떨어져 수익률이 급격히 낮아집니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>연금저축 세액공제 16.5%는 확정 수익인가요?</summary>
+          <div class="a">
+            <p>환급액 자체는 확정입니다. 총급여 5,500만원 이하라면 연금저축 600만 + IRP 300만 = 900만원까지 15% 소득세 + 10% 지방소득세 = <b>16.5%</b>, 148만 5,000원을 돌려받습니다.</p>
+            <p>다만 그 돈은 <b>55세까지 묶입니다.</b> 중도해지하면 그동안 받은 세액공제에 16.5% 기타소득세가 붙어 사실상 토해내는 구조입니다. 여윳돈이 아니면 넣지 마세요. 총급여 5,500만원을 넘으면 공제율이 13.2%로 내려갑니다.</p>
+          </div>
+        </details>
+        <details>
+          <summary>마이너스 통장과 신용대출, 무엇을 먼저 갚아야 하나요?</summary>
+          <div class="a">
+            <p>원칙은 <b>금리가 높은 빚부터</b>입니다. 카드 할부·현금서비스(연 15~20%) → 마이너스 통장·신용대출(연 4~8%) → 전세자금대출·주택담보대출 순입니다.</p>
+            <p>다만 마이너스 통장은 갚으면 한도가 다시 살아나 급할 때 꺼내 쓸 수 있지만, 신용대출은 중도상환수수료가 붙거나 다시 받기 어려울 수 있습니다. 약정서의 수수료율과 만기를 먼저 확인하세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>중도상환수수료가 있으면 어떻게 달라지나요?</summary>
+          <div class="a">
+            <p>갚는 금액의 수수료율만큼 상환 전략의 비용으로 빠집니다. 예를 들어 1,800만원을 3년에 나눠 갚고 수수료율이 1%라면 18만원이 드는데, 기본 조건의 차이가 16만원이니 투자 쪽이 더 유리해질 수 있습니다.</p>
+            <p>신용대출은 보통 3년 안에 갚으면 수수료가 붙고, 3년이 지나면 면제됩니다. 마이너스 통장은 대체로 수수료가 없습니다. 위 계산기의 '중도상환수수료·세부 설정'에 약정서의 수수료율을 넣어 보세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>계산 결과와 실제 이자가 다른 이유는?</summary>
+          <div class="a">
+            <p>이 계산기는 한 달을 12분의 1로 나눠 단순화했습니다. 실제 마이너스 통장은 <b>일 단위(1/365)</b>로 계산하고, 입출금 시점에 따라 잔액이 매일 바뀝니다. 금리가 변동되면 이자도 달라지고, 결제일·연체·인지세 같은 항목도 빠져 있습니다.</p>
+            <p>그래서 방향을 보는 데 쓰고, 정확한 금액은 은행 앱의 상환 시뮬레이션이나 약정서로 확인하세요.</p>
+          </div>
+        </details>
+        <details>
+          <summary>입력한 정보가 저장되나요?</summary>
+          <div class="a">
+            <p>아니요. 모든 계산은 브라우저 안에서만 이루어지고 서버로 전송되지 않습니다. 회원가입도 없고, 계좌번호·주민등록번호 같은 정보는 아예 입력받지 않습니다. 대출 잔액과 금리도 이 화면을 닫으면 사라집니다.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 6. 다른 계산기 ══════════════ -->
+  <section class="section" id="next">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2>이어서 보면 좋은 계산기</h2><p>같은 금액을 어디에 넣을지 정했다면, 다음은 한도와 배당 계획입니다.</p></div>
+      </div>
+      <div class="picks">
+        <article class="pick">
+          <span class="tag">절세</span>
+          <h3>2027 연말정산 절세 계산기</h3>
+          <p>연금저축·IRP·ISA 만기 전환·고향사랑기부를 항목별로 넣어 환급액을 계산합니다. 결정세액 한도와 2027년 개정 사항까지 반영합니다.</p>
+          <a class="go" href="index.html#tax">절세 계산기 열기 →</a>
+        </article>
+        <article class="pick">
+          <span class="tag">배당</span>
+          <h3>10년 배당 은퇴 시뮬레이터</h3>
+          <p>월 적립액과 배당수익률로 목표 월 배당에 도달하는 시점을 계산합니다. 목표에 못 미치면 필요한 월 납입액을 역산해 알려드립니다.</p>
+          <a class="go" href="index.html#dividend">배당 시뮬레이터 열기 →</a>
+        </article>
+        <article class="pick">
+          <span class="tag">기준</span>
+          <h3>세법 기준과 계산 방식</h3>
+          <p>이 사이트가 쓰는 공제 한도·세율·기준일과 데이터 처리 원칙을 정리해 두었습니다. 계산 결과를 신뢰하기 전에 확인하세요.</p>
+          <a class="go" href="about.html">사이트 소개 보기 →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- ── 광고 슬롯: 하단 (AdSense) ─────────────────────────────
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1669409135982699"
+              data-ad-slot="6666666666" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    ───────────────────────────────────────────────────────────── -->
+    <div class="ad-slot" aria-hidden="true">
+      <div class="ad-box"><span>광고 영역 · 하단</span><small>Google AdSense 슬롯 (data-ad-slot="6666666666")</small></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <b style="color:var(--ink)">재테크 계산소</b><br>
+      월급·대출·배당을 숫자로 확인하는 무료 계산기 모음입니다.<br>
+      © 2026 재테크 계산소 · 모든 계산은 브라우저에서만 실행됩니다.
+    </div>
+    <div class="foot-links">
+      <a href="index.html">절세·배당 계산기</a>
+      <a href="loan-vs-invest.html">대출 vs 투자</a>
+      <a href="about.html">사이트 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="#faq">FAQ</a>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap" style="padding:0 20px 40px">
+    <div class="notice warn"><span class="ico">!</span><div>이 계산기는 자바스크립트로 동작합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</div></div>
+  </div>
+</noscript>
+
+<script>
+/* ============================================================
+   0. 공통 유틸
+   ============================================================ */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const fmtInt = v => (isFinite(v) ? Math.round(v).toLocaleString('ko-KR') : '0');
+const fmtDec = (v, d = 1) => (isFinite(v) ? v.toFixed(d) : '0');
+
+/** 만원 단위 값을 읽기 좋게: 12.4만원 / 1,240만원 / 1.2억원 */
+function man(v) {
+  const a = Math.abs(v);
+  const sign = v < 0 ? '−' : '';
+  if (a >= 10000) {
+    const eok = a / 10000;
+    return sign + (Math.abs(eok - Math.round(eok)) < 0.05 ? Math.round(eok) : eok.toFixed(1)) + '억원';
+  }
+  if (a >= 100) return sign + fmtInt(a) + '만원';
+  return sign + (Math.round(a * 10) / 10).toLocaleString('ko-KR') + '만원';
+}
+const won = v => fmtInt(v) + '원';
+const pct = (v, d = 1) => (isFinite(v) ? (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d) : '0') + '%';
+
+function readNum(el) {
+  const v = parseFloat(String(el.value).replace(/[^\d.\-]/g, ''));
+  return isFinite(v) ? v : 0;
+}
+function writeNum(el, v) {
+  if (document.activeElement === el) return;
+  el.value = el.dataset.dec === '1' ? fmtDec(v) : fmtInt(v);
+}
+
+/* ============================================================
+   1. 손익분기 시뮬레이션
+   ------------------------------------------------------------
+   두 전략 모두 매월 '여유자금'을 똑같이 내놓고, 이자는 별도로
+   매월 나간다고 본다. 최종 재산 = -처음 빚 + 원금상환 + 자산 - 이자.
+   ============================================================ */
+function simulate(s, retPct) {
+  const D0 = Math.max(0, s.debt) * 1e4;
+  const r = Math.max(0, s.rate) / 100;
+  const C = Math.max(0, s.cash) * 1e4;
+  const m = Math.max(1, Math.round(s.months));
+  const f = Math.max(0, s.fee) / 100;
+  const g = Math.max(-0.9, retPct) / 100;
+  const t = clamp(s.tax, 0, 100) / 100;
+  const mr = Math.pow(1 + g, 1 / 12) - 1;
+
+  let debtA = D0, intA = 0, invA = 0, contribA = 0, fees = 0;
+  let intB = 0, invB = 0, contribB = 0;
+  const series = [], yearly = [];
+  let be = null;
+
+  for (let i = 1; i <= m; i++) {
+    /* A: 갚기 우선 */
+    intA += debtA * r / 12;
+    const pay = Math.min(C, debtA);
+    fees += pay * f;
+    debtA -= pay;
+    const left = C - pay;
+    invA = invA * (1 + mr) + left;
+    contribA += left;
+
+    /* B: 투자 */
+    intB += D0 * r / 12;
+    invB = invB * (1 + mr) + C;
+    contribB += C;
+
+    const tA = Math.max(0, invA - contribA) * t;
+    const tB = Math.max(0, invB - contribB) * t;
+    const d = (invB - tB) - (invA - tA) - D0 + debtA - intB + intA + fees;
+
+    series.push(d / 1e4);
+    if (be === null && d > 1) be = i;
+    if (i % 12 === 0 || i === m) {
+      yearly.push({
+        m: i, intA: intA / 1e4, intB: intB / 1e4,
+        assetsA: (invA - tA) / 1e4, assetsB: (invB - tB) / 1e4,
+        debtA: debtA / 1e4, diff: d / 1e4
+      });
+    }
+  }
+
+  const tA = Math.max(0, invA - contribA) * t;
+  const tB = Math.max(0, invB - contribB) * t;
+  const assetsA = invA - tA, assetsB = invB - tB;
+
+  return {
+    diff: ((assetsB - assetsA) - D0 + debtA - intB + intA + fees) / 1e4,
+    be, intA: intA / 1e4, intB: intB / 1e4,
+    saved: (intB - intA) / 1e4,
+    gainB: (assetsB - contribB) / 1e4,
+    assetsA: assetsA / 1e4, assetsB: assetsB / 1e4,
+    debtA: debtA / 1e4, fees: fees / 1e4,
+    series, yearly, m, C
+  };
+}
+
+/** 투자가 유리해지는 데 필요한 세전 연 수익률 (%) */
+function requiredReturn(s) {
+  if (s.debt <= 0 || s.cash <= 0) return null;
+  if (simulate(s, 200).diff <= 0) return null;
+  let lo = -0.9, hi = 2;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (simulate(s, mid * 100).diff > 0) hi = mid; else lo = mid;
+  }
+  return hi * 100;
+}
+
+/* ============================================================
+   2. 세액공제(확정 수익률) 계산 — 1호 계산기와 같은 규칙
+   ============================================================ */
+const RULES = {
+  2026: { label: '2026년 귀속', rateLow: 0.15, rateHigh: 0.12, pensionCap: 600e4, combinedCap: 900e4, conversionCap: 300e4, youthIrp: false },
+  2027: { label: '2027년 귀속', rateLow: 0.15, rateHigh: 0.12, pensionCap: 600e4, combinedCap: 900e4, conversionCap: 300e4, youthIrp: true }
+};
+const LOCAL = 0.10;
+
+function hometownCredit(g) {
+  if (g <= 0) return 0;
+  let total;
+  if (g <= 10e4) {
+    total = g;
+  } else {
+    total = 10e4 + (Math.min(g, 20e4) - 10e4) * 0.44;
+    if (g > 20e4) total += (g - 20e4) * 0.165;
+  }
+  return Math.min(total, g * (1 + LOCAL));
+}
+
+function computeLock(L) {
+  const R = RULES[L.year];
+  const salary = L.salary * 1e4;
+  const baseRate = salary <= 5500e4 ? R.rateLow : R.rateHigh;
+
+  const pensionPaid = Math.max(0, L.pension) * 1e4;
+  const irpPaid = Math.max(0, L.irp) * 1e4;
+  const convPaid = Math.max(0, L.conv) * 1e4;
+  const homePaid = Math.max(0, L.home) * 1e4;
+
+  const pensionBase = Math.min(pensionPaid, R.pensionCap);
+  const combinedBase = Math.min(pensionBase + irpPaid, R.combinedCap);
+  const irpBase = Math.max(0, combinedBase - pensionBase);
+  const convBase = Math.min(convPaid * 0.10, R.conversionCap);
+
+  const youthApplies = R.youthIrp && !!L.youth;
+  const irpRate = youthApplies ? R.rateLow : baseRate;
+  const homeTotal = hometownCredit(homePaid);
+
+  const items = [
+    { name: '연금저축', pay: pensionPaid, base: pensionBase, rate: baseRate, income: pensionBase * baseRate },
+    { name: youthApplies ? 'IRP (청년 15%)' : 'IRP·퇴직연금', pay: irpPaid, base: irpBase, rate: irpRate, income: irpBase * irpRate },
+    { name: 'ISA 만기 전환', pay: convPaid, base: convBase, rate: baseRate, income: convBase * baseRate },
+    { name: '고향사랑기부', pay: homePaid, base: homePaid, rate: homePaid > 0 ? homeTotal / homePaid : 0, income: homeTotal / (1 + LOCAL) }
+  ];
+
+  const incomeSum = items.reduce((a, b) => a + b.income, 0);
+  const decision = Math.max(0, L.decision) * 1e4;
+  const capped = decision > 0 && incomeSum > decision;
+  const factor = capped ? decision / incomeSum : 1;
+
+  const rows = items.filter(x => x.pay > 0.5 || x.income > 0.5).map(x => ({
+    ...x,
+    income: x.income * factor,
+    credit: x.income * factor * (1 + LOCAL)
+  }));
+
+  const totalIncome = incomeSum * factor;
+  const totalCredit = totalIncome * (1 + LOCAL);
+  const paid = items.reduce((a, b) => a + b.pay, 0);
+
+  const pensionCredit = rows.filter(x => x.name.startsWith('연금저축') || x.name.startsWith('IRP')).reduce((a, b) => a + b.credit, 0);
+  const pensionPaidSum = rows.filter(x => x.name.startsWith('연금저축') || x.name.startsWith('IRP')).reduce((a, b) => a + b.pay, 0);
+
+  return {
+    rows, totalCredit, totalIncome, paid, capped, factor, baseRate, youthApplies,
+    pensionCredit, pensionPaidSum,
+    homeCredit: rows.filter(x => x.name === '고향사랑기부').reduce((a, b) => a + b.credit, 0),
+    homePaid, homeTotal,
+    rate: paid > 0 ? totalCredit / paid : 0
+  };
+}
+
+/* ============================================================
+   3. 상태
+   ============================================================ */
+const vs = { debt: 3000, rate: 5.5, months: 36, cash: 50, ret: 7.0, tax: 15.4, fee: 0 };
+const lock = { year: 2026, salary: 5000, pension: 600, irp: 300, conv: 0, home: 10, youth: false, decision: 0 };
+
+/* ============================================================
+   4. 렌더 — 손익분기
+   ============================================================ */
+function renderVS() {
+  const s = simulate(vs, vs.ret);
+  const req = requiredReturn(vs);
+  const retNet = vs.ret * (1 - vs.tax / 100);
+
+  /* 헤드라인 */
+  $('#vs-horizon').textContent = vs.months + '개월 뒤 두 전략의 차이';
+  const el = $('#vs-diff');
+  el.textContent = s.diff >= 0 ? '+' + man(s.diff) : man(s.diff);
+  el.className = 'result-main num ' + (s.diff > 0 ? 'diff-pos' : s.diff < 0 ? 'diff-neg' : '');
+  $('#vs-diff-sub').innerHTML = vs.debt <= 0
+    ? '대출 잔액이 0원이면 비교할 것이 없습니다. 잔액을 넣어 주세요.'
+    : '세후 기대수익률 <b>' + pct(retNet, 2) + '</b> vs 대출금리 <b>' + pct(vs.rate) + '</b> · ' +
+      (s.diff > 0 ? '투자 쪽이 ' : s.diff < 0 ? '갚는 쪽이 ' : '차이 없음 ') +
+      (s.diff !== 0 ? man(Math.abs(s.diff)) + ' 더 남습니다' : '');
+
+  /* 배지 */
+  const badge = $('#vs-badge');
+  badge.className = 'badge ' + (s.diff > 0 ? 'tone-pos' : s.diff < 0 ? 'tone-neg' : 'tone-flat');
+  $('#vs-tag').textContent = req === null ? '비교 불가' : '손익분기 ' + pct(req);
+  if (req !== null) $('#vs-tag-desc').innerHTML = '투자가 이기려면 세전 연 <b>' + pct(req) + '</b> 이상 필요';
+  else $('#vs-tag-desc').innerHTML = vs.debt <= 0
+    ? '대출 잔액이 0원이면 비교할 것이 없습니다'
+    : '이 기간 안에는 투자가 앞서지 못합니다';
+
+  /* KPI */
+  $('#vs-saved').innerHTML = man(s.saved);
+  $('#vs-gain').innerHTML = man(s.gainB);
+  $('#vs-be').innerHTML = s.debt <= 0 ? '—'
+    : s.be === null ? '없음'
+    : s.be <= 3 ? '처음부터' : s.be + '<small>개월</small>';
+
+  /* 하루 이자 힌트 */
+  const daily = Math.round(vs.debt * 1e4 * (vs.rate / 100) / 365);
+  $('#debt-hint').textContent = vs.debt > 0 && vs.rate > 0
+    ? '하루 이자 ' + won(daily)
+    : '잔액과 금리를 넣어 주세요';
+  $('#ret-hint').textContent = '세후 약 ' + pct(retNet, 2);
+  $('#tax-hint').textContent = vs.tax === 15.4
+    ? '일반 계좌의 배당·이자는 15.4%가 떼어집니다. ISA는 200만원 초과분에 9.9%, 연금계좌는 지금 떼지 않고 나중에 연금소득세로 냅니다.'
+    : vs.tax === 9.9
+    ? 'ISA는 순이익 200만원까지 비과세, 초과분만 9.9%로 분리과세됩니다. 3년 의무가입 조건이 있습니다.'
+    : '비과세·과세이연 계좌를 가정한 0%입니다. 연금계좌는 나중에 연금소득세 3.3~5.5%가 붙습니다.';
+
+  /* 알림 */
+  const notes = [];
+  if (vs.debt > 0 && vs.rate > 0 && vs.cash > 0) {
+    notes.push({ k: 'info', html: '이 잔액을 하루 쓰면 <b>' + won(daily) + '</b>이 붙습니다(연 ' + pct(vs.rate) + '·365일). 마이너스 통장은 잔액이 남아 있는 동안 매일 이자가 쌓입니다.' });
+  }
+  if (s.fees > 0.5) {
+    notes.push({ k: 'warn', html: '중도상환수수료 <b>' + man(s.fees) + '</b>을 갚는 쪽 비용으로 넣었습니다. 수수료가 있으면 상환의 이점이 그만큼 줄어듭니다.' });
+  }
+  if (vs.debt > 0 && vs.cash > 0 && s.debtA <= 0) {
+    const repayMonth = Math.ceil(Math.max(0, vs.debt) / Math.max(1, vs.cash));
+    notes.push({ k: 'info', html: repayMonth + '개월째에 대출이 모두 상환되고, 그 뒤 여유자금은 같은 수익률로 투자한다고 계산했습니다.' });
+  }
+  if (s.diff < -0.5) {
+    notes.push({ k: 'warn', html: '지금 조건에서는 <b>갚는 쪽이 ' + man(Math.abs(s.diff)) + ' 유리</b>합니다. 세후 수익률 ' + pct(retNet, 2) + '가 대출금리 ' + pct(vs.rate) + '보다 낮기 때문입니다. 투자로 이기려면 세전 ' + (req ? pct(req) : '—') + ' 이상이 필요합니다.' });
+  } else if (s.diff > 0.5) {
+    notes.push({ k: 'ok', html: '숫자로는 <b>투자 쪽이 ' + man(s.diff) + ' 앞섭니다</b>. 다만 수익률이 매년 똑같이 나온다는 가정이고, 실제로는 -10% 구간이 한 번은 옵니다. 그때 버틸 수 있는지가 실제 조건입니다.' });
+  }
+  if (vs.debt > 0 && vs.cash <= 0) {
+    notes.push({ k: 'warn', html: '매월 여유자금이 0원이면 두 전략 모두 움직이지 않습니다. 갚거나 투자할 수 있는 금액을 넣어 주세요.' });
+  }
+  $('#vs-notices').innerHTML = notes.map(n =>
+    '<div class="notice ' + n.k + '"><span class="ico">' + (n.k === 'warn' ? '!' : n.k === 'ok' ? '✓' : 'i') + '</span><div>' + n.html + '</div></div>'
+  ).join('');
+
+  /* 연도별 표 */
+  $('#vs-year-rows').innerHTML = s.yearly.map(y =>
+    '<tr><td>' + y.m + '개월</td><td>' + man(y.intA) + '</td><td>' + man(y.intB) + '</td><td>' + man(y.assetsB) + '</td>' +
+    '<td class="' + (y.diff > 0 ? 'diff-pos' : y.diff < 0 ? 'diff-neg' : '') + '">' + (y.diff > 0 ? '+' : '') + man(y.diff) + '</td></tr>'
+  ).join('');
+
+  /* 민감도 표 */
+  $('#vs-sens-head').textContent = vs.months + '개월 차이';
+  const grid = [3, 4, 5, 6, 6.5, 7, 8, 10];
+  if (!grid.some(v => Math.abs(v - vs.ret) < 0.25)) grid.push(vs.ret);
+  grid.sort((a, b) => a - b);
+  $('#vs-sens-rows').innerHTML = grid.map(g => {
+    const d = simulate(vs, g).diff;
+    const sNet = g * (1 - vs.tax / 100);
+    const hl = Math.abs(g - vs.ret) < 0.001 ? ' class="row-hl"' : '';
+    return '<tr' + hl + '><td>' + pct(g) + '</td><td>' + pct(sNet, 1) + '</td><td class="' + (d > 0 ? 'diff-pos' : d < 0 ? 'diff-neg' : '') + '">' + (d > 0 ? '+' : '') + man(d) + '</td><td>' + (d > 0.5 ? '투자' : d < -0.5 ? '갚기' : '비슷함') + '</td></tr>';
+  }).join('');
+
+  drawDiffChart(s.series, s.be);
+}
+
+/* ============================================================
+   5. 차트
+   ============================================================ */
+function drawDiffChart(series, be) {
+  const svg = $('#chart-diff');
+  if (!svg) return;
+  const W = 560, H = 260, L = 12, R = 12, T = 22, B = 30;
+
+  if (!series.length || series.every(v => Math.abs(v) < 0.01)) {
+    svg.innerHTML = '<text x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle">비교할 차이가 없습니다 (여유자금 0원 또는 대출 없음)</text>';
+    return;
+  }
+
+  const n = series.length;
+  const yMax = Math.max(0, ...series), yMin = Math.min(0, ...series);
+  const span = (yMax - yMin) || 1;
+  const hi = yMax + (yMax > 0 ? span * 0.12 : 0);
+  const lo = yMin - (yMin < 0 ? span * 0.12 : 0);
+  const plotW = W - L - R, plotH = H - T - B;
+  const y = v => T + (hi - v) / (hi - lo) * plotH;
+  const x = i => L + plotW * (i + 0.5) / n;
+  const bw = Math.max(2, Math.min(18, plotW / n * 0.66));
+  const zero = y(0);
+
+  let out = '';
+  /* 눈금 */
+  [hi, 0, lo].forEach((v, idx) => {
+    if (idx === 1) return;
+    out += '<line class="gl" x1="' + L + '" y1="' + y(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + y(v).toFixed(1) + '"/>';
+    out += '<text class="v-lab" x="' + L + '" y="' + (y(v) - 4).toFixed(1) + '">' + (Math.round(v * 10) / 10) + '만</text>';
+  });
+  out += '<line class="zero" x1="' + L + '" y1="' + zero.toFixed(1) + '" x2="' + (W - R) + '" y2="' + zero.toFixed(1) + '"/>';
+
+  /* 막대 */
+  series.forEach((v, i) => {
+    const yy = y(v);
+    const h = Math.max(0.8, Math.abs(yy - zero));
+    out += '<rect class="' + (v >= 0 ? 'b-pos' : 'b-neg') + '" x="' + (x(i) - bw / 2).toFixed(1) + '" y="' + Math.min(yy, zero).toFixed(1) +
+      '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="1.5"/>';
+  });
+
+  /* 손익분기 표시 */
+  if (be) {
+    const bx = L + plotW * (be - 0.5) / n;
+    out += '<line class="be-line" x1="' + bx.toFixed(1) + '" y1="' + T + '" x2="' + bx.toFixed(1) + '" y2="' + (H - B) + '"/>';
+    out += '<text class="v-lab" x="' + Math.min(bx + 5, W - 90).toFixed(1) + '" y="' + (T + 12) + '" style="fill:#1b64da">손익분기 ' + be + '개월</text>';
+  }
+
+  /* x축 */
+  out += '<text class="v-lab" x="' + L + '" y="' + (H - 8) + '">1개월</text>';
+  out += '<text class="v-lab" x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end">' + n + '개월</text>';
+  if (n > 6) {
+    const mid = Math.round(n / 2);
+    out += '<text class="v-lab" x="' + (L + plotW * (mid - 0.5) / n).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + mid + '개월</text>';
+  }
+
+  svg.innerHTML = out;
+}
+
+/* ============================================================
+   6. 렌더 — 확정 수익률
+   ============================================================ */
+function renderLock() {
+  const L = computeLock(lock);
+  const R = RULES[lock.year];
+
+  $('#lock-total').textContent = fmtInt(L.totalCredit);
+  $('#lock-sub').innerHTML = L.paid > 0
+    ? '납입 <b>' + man(L.paid / 1e4) + '</b> 중 <b>' + man(L.totalCredit / 1e4) + '</b>을 세금으로 돌려받습니다 · 지방소득세 포함'
+    : '절세 항목에 금액을 넣으면 환급액이 계산됩니다.';
+  $('#lock-rate-tag').textContent = '즉시 수익률 ' + pct(L.rate * 100);
+  $('#lock-rate-desc').innerHTML = L.paid > 0
+    ? '납입액 대비 환급액<br>' + R.label
+    : '—';
+
+  $('#lock-pension').innerHTML = man(L.pensionCredit / 1e4);
+  $('#lock-home').innerHTML = man(L.homeCredit / 1e4);
+  const mult = vs.rate > 0 ? (L.rate * 100) / vs.rate : 0;
+  $('#lock-mult').innerHTML = (L.rate > 0 && vs.rate > 0)
+    ? (Math.round(mult * 10) / 10) + '<small>배</small>'
+    : '—';
+
+  const sh = $('#salary-hint');
+  sh.textContent = '공제율 ' + pct(L.baseRate * 100 + L.baseRate * 10, 1).replace('.0', '') + ' (지방세 포함)';
+  $('#home-hint').textContent = lock.home <= 10 ? '10만원 이하 100%' : lock.home <= 20 ? '10~20만원 44%' : '20만원 초과 16.5%';
+
+  /* 알림 */
+  const notes = [];
+  if (lock.home > 0 && lock.home <= 10) {
+    const total = (L.homeTotal + lock.home * 1e4 * 0.3) / Math.max(1, lock.home * 1e4);
+    notes.push({ k: 'ok', html: '고향사랑기부 ' + man(lock.home) + '은 세액공제 <b>' + man(L.homeTotal / 1e4) + '</b>에 답례품 30%(' + man(lock.home * 0.3) + ')까지 붙어 <b>' + pct(total * 100, 0) + ' 수익</b>입니다. 대출금리보다 먼저 챙길 항목입니다.' });
+  }
+  if (lock.home > 10) {
+    notes.push({ k: 'info', html: '고향사랑기부는 <b>첫 10만원이 100%</b>로 가장 이득입니다. 20만원을 넘는 금액은 공제율이 16.5%로 떨어지니, 10만원만 넣고 나머지를 연금계좌로 옮기는 편이 유리합니다.' });
+  }
+  if (lock.pension > 600) {
+    notes.push({ k: 'warn', html: '연금저축은 <b>600만원까지만</b> 공제됩니다. 초과분은 IRP로 넣어야 합산 900만원까지 인정됩니다.' });
+  }
+  if (lock.youth && lock.year === 2026) {
+    notes.push({ k: 'warn', html: '청년 IRP 15%는 <b>2027년 1월 1일 이후 납입분</b>부터 적용됩니다. 2026년 귀속에는 반영되지 않습니다.' });
+  }
+  if (L.capped) {
+    notes.push({ k: 'info', html: '결정세액이 공제액보다 적어 <b>' + pct(L.factor * 100, 0) + '</b>만 반영했습니다. 세액공제는 남은 세금까지만 돌려받습니다.' });
+  }
+  if (L.rate > 0 && vs.rate > 0) {
+    notes.push({ k: 'info', html: '지금 계산한 확정 수익률 <b>' + pct(L.rate * 100) + '</b>는 대출금리 <b>' + pct(vs.rate) + '</b>의 ' + (Math.round(mult * 10) / 10) + '배입니다. 같은 돈이라면 절세 계좌가 먼저입니다.' });
+  }
+  $('#lock-notices').innerHTML = notes.map(n =>
+    '<div class="notice ' + n.k + '"><span class="ico">' + (n.k === 'warn' ? '!' : n.k === 'ok' ? '✓' : 'i') + '</span><div>' + n.html + '</div></div>'
+  ).join('');
+
+  /* 항목별 표 */
+  $('#lock-rows').innerHTML = L.rows.length
+    ? L.rows.map(x =>
+        '<tr><td>' + x.name + '</td><td>' + man(x.pay / 1e4) + '</td><td>' + man(x.base / 1e4) + '</td><td>' + fmtInt(x.credit) + '원</td>' +
+        '<td>' + (x.pay > 0 ? pct(x.credit / x.pay * 100) : '—') + '</td></tr>'
+      ).join('')
+    : '<tr><td colspan="5" style="text-align:center;color:var(--ink-3)">금액을 넣으면 항목별로 나옵니다</td></tr>';
+  $('#lock-sum-pay').textContent = L.paid ? man(L.paid / 1e4) : '—';
+  $('#lock-sum-credit').textContent = L.totalCredit ? fmtInt(L.totalCredit) + '원' : '—';
+  $('#lock-sum-rate').textContent = L.paid ? pct(L.rate * 100) : '—';
+
+  /* 순위 */
+  const homeFirst = 1.30;
+  const items = [
+    { nm: '고향사랑기부 10만원', sub: '세액공제 100% + 답례품 30% · 연 1회', vl: homeFirst * 100, tag: '확정', warn: false, on: true },
+    { nm: '내 연금계좌 (연금저축·IRP)', sub: '세액공제 ' + pct(L.rate * 100) + ' · 55세까지 묶임', vl: L.rate * 100, tag: '확정', warn: true, on: L.paid > 0 },
+    { nm: '마이너스 통장 갚기', sub: '이자를 안 내는 만큼 확정 · 세금 없음', vl: vs.rate, tag: '확정', warn: false, on: vs.rate > 0 },
+    { nm: '일반 계좌 투자', sub: '기대 ' + pct(vs.ret) + ' → 세후 약 ' + pct(vs.ret * (1 - vs.tax / 100), 1) + ' · 보장 없음', vl: vs.ret * (1 - vs.tax / 100), tag: '기대', warn: true, on: true }
+  ].filter(x => x.on).sort((a, b) => b.vl - a.vl);
+
+  $('#rank-list').innerHTML = items.map((x, i) =>
+    '<li><span class="pos">' + (i + 1) + '</span>' +
+    '<span class="nm">' + x.nm + (x.tag === '기대' ? '<span class="pill mute">기대</span>' : '<span class="pill">확정</span>') +
+    '<small>' + x.sub + '</small></span>' +
+    '<span class="vl ' + (x.tag === '기대' ? '' : 'diff-pos') + '">' + pct(x.vl) + '<small>' + (x.tag === '기대' ? '가정' : '확정') + '</small></span></li>'
+  ).join('');
+}
+
+/* ============================================================
+   7. 이벤트
+   ============================================================ */
+function syncRanges(k, v) {
+  $$('.js-vs-range[data-k="' + k + '"]').forEach(el => { el.value = v; });
+  $$('.js-lock-range[data-k="' + k + '"]').forEach(el => { el.value = v; });
+}
+
+$$('.js-vs').forEach(el => {
+  const k = el.dataset.k;
+  el.addEventListener('input', () => {
+    vs[k] = readNum(el);
+    syncRanges(k, vs[k]);
+    renderAll();
+  });
+  el.addEventListener('focus', () => { if (el.value !== '') el.value = String(readNum(el)); });
+  el.addEventListener('blur', () => writeNum(el, readNum(el)));
+});
+
+$$('.js-vs-range').forEach(el => {
+  el.addEventListener('input', () => {
+    const k = el.dataset.k;
+    vs[k] = parseFloat(el.value);
+    const inp = $('.js-vs[data-k="' + k + '"]');
+    if (inp) writeNum(inp, vs[k]);
+    renderAll();
+  });
+});
+
+$$('.js-vs-quick').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const k = btn.dataset.k, v = parseFloat(btn.dataset.v);
+    vs[k] = v;
+    const inp = $('.js-vs[data-k="' + k + '"]');
+    if (inp) writeNum(inp, v);
+    syncRanges(k, v);
+    renderAll();
+  });
+});
+
+$$('.js-months').forEach(btn => {
+  btn.addEventListener('click', () => {
+    vs.months = parseInt(btn.dataset.m, 10);
+    $$('.js-months').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderAll();
+  });
+});
+
+$$('.js-taxrate').forEach(btn => {
+  btn.addEventListener('click', () => {
+    vs.tax = parseFloat(btn.dataset.t);
+    $$('.js-taxrate').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderAll();
+  });
+});
+
+$$('.js-lock').forEach(el => {
+  const k = el.dataset.k;
+  el.addEventListener('input', () => {
+    if (el.type === 'checkbox') lock[k] = el.checked;
+    else { lock[k] = readNum(el); syncRanges(k, lock[k]); }
+    renderAll();
+  });
+  el.addEventListener('focus', () => { if (el.type !== 'checkbox' && el.value !== '') el.value = String(readNum(el)); });
+  el.addEventListener('blur', () => { if (el.type !== 'checkbox') writeNum(el, readNum(el)); });
+});
+
+$$('.js-lock-range').forEach(el => {
+  el.addEventListener('input', () => {
+    const k = el.dataset.k;
+    lock[k] = parseFloat(el.value);
+    const inp = $('.js-lock[data-k="' + k + '"]');
+    if (inp) writeNum(inp, lock[k]);
+    renderAll();
+  });
+});
+
+$$('.js-lock-quick').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const k = btn.dataset.k, v = parseFloat(btn.dataset.v);
+    lock[k] = v;
+    const inp = $('.js-lock[data-k="' + k + '"]');
+    if (inp) writeNum(inp, v);
+    syncRanges(k, v);
+    renderAll();
+  });
+});
+
+$$('.js-lock-year').forEach(btn => {
+  btn.addEventListener('click', () => {
+    lock.year = parseInt(btn.dataset.y, 10);
+    $$('.js-lock-year').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    renderAll();
+  });
+});
+
+/* 시작 */
+function renderAll() { renderVS(); renderLock(); }
+renderAll();
+</script>
+</body>
+</html>
