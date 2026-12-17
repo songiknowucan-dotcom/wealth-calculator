@@ -1303,7 +1303,7 @@ function renderLock() {
     : '절세 항목에 금액을 넣으면 환급액이 계산됩니다.';
   $('#lock-rate-tag').textContent = '납입 대비 환급 ' + pct(L.rate * 100);
   $('#lock-rate-desc').innerHTML = L.paid > 0
-    ? '연금계좌 ' + pct(L.pensionRate * 100) + (L.homePaid > 0 ? ' · 고향사랑 ' + pct(L.homeRate * 100, 0) : '') + '<br>' + R.label
+    ? '연금계좌 ' + pct(L.pensionRate * 100) + (L.homePaid > 0 ? ' · 고향사랑 ' + pct(L.homeRate * 100, 0) + '+답례품' : '') + '<br>' + R.label
     : '—';
 
   $('#lock-pension').innerHTML = man(L.pensionCredit / 1e4);
