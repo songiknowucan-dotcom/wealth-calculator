@@ -1124,8 +1124,10 @@ function computeLock(L) {
   return {
     rows, totalCredit, totalIncome, paid, capped, factor, baseRate, youthApplies,
     pensionCredit, pensionPaidSum,
+    pensionRate: pensionPaidSum > 0 ? pensionCredit / pensionPaidSum : 0,
     homeCredit: rows.filter(x => x.name === '고향사랑기부').reduce((a, b) => a + b.credit, 0),
     homePaid, homeTotal,
+    homeRate: homePaid > 0 ? rows.filter(x => x.name === '고향사랑기부').reduce((a, b) => a + b.credit, 0) / homePaid : 0,
     rate: paid > 0 ? totalCredit / paid : 0
   };
 }
@@ -1260,6 +1262,7 @@ function drawDiffChart(series, be) {
     out += '<text class="v-lab" x="' + L + '" y="' + (y(v) - 4).toFixed(1) + '">' + (Math.round(v * 10) / 10) + '만</text>';
   });
   out += '<line class="zero" x1="' + L + '" y1="' + zero.toFixed(1) + '" x2="' + (W - R) + '" y2="' + zero.toFixed(1) + '"/>';
+  if (yMin < 0 && yMax > 0) out += '<text class="v-lab" x="' + L + '" y="' + (zero - 4).toFixed(1) + '">0</text>';
 
   /* 막대 */
   series.forEach((v, i) => {
@@ -1298,15 +1301,15 @@ function renderLock() {
   $('#lock-sub').innerHTML = L.paid > 0
     ? '납입 <b>' + man(L.paid / 1e4) + '</b> 중 <b>' + man(L.totalCredit / 1e4) + '</b>을 세금으로 돌려받습니다 · 지방소득세 포함'
     : '절세 항목에 금액을 넣으면 환급액이 계산됩니다.';
-  $('#lock-rate-tag').textContent = '즉시 수익률 ' + pct(L.rate * 100);
+  $('#lock-rate-tag').textContent = '납입 대비 환급 ' + pct(L.rate * 100);
   $('#lock-rate-desc').innerHTML = L.paid > 0
-    ? '납입액 대비 환급액<br>' + R.label
+    ? '연금계좌 ' + pct(L.pensionRate * 100) + (L.homePaid > 0 ? ' · 고향사랑 ' + pct(L.homeRate * 100, 0) : '') + '<br>' + R.label
     : '—';
 
   $('#lock-pension').innerHTML = man(L.pensionCredit / 1e4);
   $('#lock-home').innerHTML = man(L.homeCredit / 1e4);
-  const mult = vs.rate > 0 ? (L.rate * 100) / vs.rate : 0;
-  $('#lock-mult').innerHTML = (L.rate > 0 && vs.rate > 0)
+  const mult = vs.rate > 0 ? (L.pensionRate * 100) / vs.rate : 0;
+  $('#lock-mult').innerHTML = (L.pensionRate > 0 && vs.rate > 0)
     ? (Math.round(mult * 10) / 10) + '<small>배</small>'
     : '—';
 
@@ -1332,8 +1335,8 @@ function renderLock() {
   if (L.capped) {
     notes.push({ k: 'info', html: '결정세액이 공제액보다 적어 <b>' + pct(L.factor * 100, 0) + '</b>만 반영했습니다. 세액공제는 남은 세금까지만 돌려받습니다.' });
   }
-  if (L.rate > 0 && vs.rate > 0) {
-    notes.push({ k: 'info', html: '지금 계산한 확정 수익률 <b>' + pct(L.rate * 100) + '</b>는 대출금리 <b>' + pct(vs.rate) + '</b>의 ' + (Math.round(mult * 10) / 10) + '배입니다. 같은 돈이라면 절세 계좌가 먼저입니다.' });
+  if (L.pensionRate > 0 && vs.rate > 0) {
+    notes.push({ k: 'info', html: '연금계좌 확정 수익률 <b>' + pct(L.pensionRate * 100) + '</b>는 대출금리 <b>' + pct(vs.rate) + '</b>의 ' + (Math.round(mult * 10) / 10) + '배입니다. 같은 돈이라면 절세 계좌가 먼저입니다.' });
   }
   $('#lock-notices').innerHTML = notes.map(n =>
     '<div class="notice ' + n.k + '"><span class="ico">' + (n.k === 'warn' ? '!' : n.k === 'ok' ? '✓' : 'i') + '</span><div>' + n.html + '</div></div>'
@@ -1354,7 +1357,7 @@ function renderLock() {
   const homeFirst = 1.30;
   const items = [
     { nm: '고향사랑기부 10만원', sub: '세액공제 100% + 답례품 30% · 연 1회', vl: homeFirst * 100, tag: '확정', warn: false, on: true },
-    { nm: '내 연금계좌 (연금저축·IRP)', sub: '세액공제 ' + pct(L.rate * 100) + ' · 55세까지 묶임', vl: L.rate * 100, tag: '확정', warn: true, on: L.paid > 0 },
+    { nm: '내 연금계좌 (연금저축·IRP)', sub: '세액공제 ' + pct(L.pensionRate * 100) + ' · 55세까지 묶임', vl: L.pensionRate * 100, tag: '확정', warn: true, on: L.pensionPaidSum > 0 },
     { nm: '마이너스 통장 갚기', sub: '이자를 안 내는 만큼 확정 · 세금 없음', vl: vs.rate, tag: '확정', warn: false, on: vs.rate > 0 },
     { nm: '일반 계좌 투자', sub: '기대 ' + pct(vs.ret) + ' → 세후 약 ' + pct(vs.ret * (1 - vs.tax / 100), 1) + ' · 보장 없음', vl: vs.ret * (1 - vs.tax / 100), tag: '기대', warn: true, on: true }
   ].filter(x => x.on).sort((a, b) => b.vl - a.vl);
