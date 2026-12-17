@@ -1,3 +1,1 @@
-# ads.txt — Google AdSense
-# 승인 후 애드센스 → 사이트 → ads.txt 안내에 나오는 값으로 바꿔 주세요.
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+google.com, pub-1669409135982699, DIRECT, f08c47fec0942fa0
