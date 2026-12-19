@@ -891,7 +891,7 @@ function compute(s) {
     periods, pay, annual, monthly, sumPct, unassigned,
     p, m, futureMonthly, extraDebt, savings,
     sinkPerCheck, sinkMonthly,
-    balance, minPay, totalPay, base, extra, intSaved
+    balance, minPay, totalPay, base, extra, intSaved, apr: Math.max(0, s.debtApr)
   };
 }
 
@@ -1088,10 +1088,10 @@ function renderDebt(r) {
 
   if (!isFinite(extra.months)) {
     $('#debt-months').textContent = 'Never at this payment';
-    $('#debt-sub').textContent = 'The payment (' + usd(r.totalPay) + ' / month) does not cover the interest at ' + r.debtApr + '% APR.';
+    $('#debt-sub').textContent = 'The payment (' + usd(r.totalPay) + ' / month) does not cover the interest at ' + r.apr + '% APR.';
   } else {
     $('#debt-months').textContent = fmtMonths(extra.months);
-    $('#debt-sub').innerHTML = 'Paying <b>' + usd(r.totalPay) + ' / month</b> (' + usd(r.minPay) + ' minimum + ' + usd(r.extraDebt) + ' extra) on ' + usd(r.balance) + ' at ' + r.debtApr + '% APR.';
+    $('#debt-sub').innerHTML = 'Paying <b>' + usd(r.totalPay) + ' / month</b> (' + usd(r.minPay) + ' minimum + ' + usd(r.extraDebt) + ' extra) on ' + usd(r.balance) + ' at ' + r.apr + '% APR.';
   }
 
   const badge = $('#debt-badge');
@@ -1151,7 +1151,7 @@ function drawDebtChart(r) {
   function cappedSeries(series, months) {
     if (isFinite(months)) return series;
     // recalc for 120 months
-    const bal = r.balance, rate = Math.max(0, r.debtApr) / 100 / 12;
+    const bal = r.balance, rate = Math.max(0, r.apr) / 100 / 12;
     const pay = r.minPay;
     const arr = [bal];
     let b = bal;
