@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paycheck &amp; 50/30/20 Budget Calculator — Take-Home Pay Split | Aileen Studio</title>
+<meta name="description" content="Free paycheck budget calculator: enter your take-home pay (monthly or biweekly) to split it 50/30/20 — or your own custom split — into needs, wants, savings and extra debt payoff, with a sinking fund and debt-free date. No sign-up, nothing saved.">
+<meta name="keywords" content="paycheck calculator, 50/30/20 budget calculator, biweekly paycheck budget, take-home pay calculator, budget split calculator, debt payoff calculator, sinking fund calculator, zero-based budget calculator">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#3182f6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paycheck &amp; 50/30/20 Budget Calculator">
+<meta property="og:description" content="Split every paycheck into needs, wants and your future — 50/30/20 or your own split — and see how fast extra debt payoff clears the balance. Free, no sign-up.">
+<meta property="og:site_name" content="Aileen Studio">
+<meta property="og:image" content="https://songiknowucan-dotcom.github.io/wealth-calculator/guides/img/paycheck-budget-guide-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Paycheck &amp; 50/30/20 Budget Calculator — split every paycheck into needs, wants and future">
+<meta property="og:url" content="https://songiknowucan-dotcom.github.io/wealth-calculator/paycheck-calculator.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://songiknowucan-dotcom.github.io/wealth-calculator/guides/img/paycheck-budget-guide-preview.png">
+<link rel="canonical" href="https://songiknowucan-dotcom.github.io/wealth-calculator/paycheck-calculator.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%233182f6'/%3E%3Cpath d='M24 66l14-16 12 10 16-22' stroke='white' stroke-width='8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<!-- Google AdSense -->
+<meta name="google-adsense-account" content="ca-pub-1669409135982699">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1669409135982699" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Paycheck & 50/30/20 Budget Calculator",
+      "url": "https://songiknowucan-dotcom.github.io/wealth-calculator/paycheck-calculator.html",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Enter take-home pay per paycheck (monthly, semi-monthly, biweekly or weekly) to split it 50/30/20 or a custom percentage into needs, wants, savings and extra debt payoff, with a sinking-fund amount and a debt-free date.",
+      "publisher": { "@type": "Organization", "name": "Aileen Studio", "url": "https://highleap.gumroad.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Aileen Studio", "item": "https://highleap.gumroad.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Paycheck & 50/30/20 Budget Calculator", "item": "https://songiknowucan-dotcom.github.io/wealth-calculator/paycheck-calculator.html" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I budget a biweekly paycheck?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Enter the take-home amount of one paycheck and choose Every two weeks (26 paychecks a year). The calculator multiplies by 26 to get your annual pay, divides by 12 for a monthly plan, and shows the split per paycheck. Because 26 paychecks over 12 months leaves two extra paychecks a year, those two paychecks are the easiest place to fund sinking funds or an extra debt payment." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the 50/30/20 budget rule?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Spend 50% of take-home pay on needs (rent, groceries, utilities, transport, insurance, minimum debt payments), 30% on wants (dining, subscriptions, travel, hobbies) and 20% on savings and debt above the minimum. On $4,200 a month that is $2,100 / $1,260 / $840. It is a calibration, not a law: if fixed needs exceed 50%, protect the savings share first and let wants take the difference." }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my needs are more than 50% of take-home pay?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Write the split your real numbers allow. If committed fixed costs are above about 55%, no amount of categorising fixes the month — the fix is a smaller fixed cost such as housing, transport or food. Otherwise run an honest split such as 60/20/20 and keep 50/30/20 as a direction, not a document." }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should I put toward debt versus savings?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Keep the debt minimums, keep a starter emergency fund, and send the rest of the Future bucket to the highest-rate debt first — avalanche. On a $4,200 balance at 22.99% APR, the $105 minimum takes about 77 months and costs about $3,844 in interest; paying $525 a month clears it in 9 months for about $400 in interest. Use the debt-share slider to see the trade-off between savings and extra payoff." }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the sinking fund work?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A sinking fund is a monthly set-aside for a cost you know is coming — tyres, the dentist, annual insurance, holidays. Take the total irregular cost for the year and divide by the number of paychecks. A $3,600 total is $150 per biweekly paycheck or $300 a month. It is separate from the emergency fund, which covers what you cannot see coming." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my income data saved?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Every calculation runs in your browser and nothing is sent to a server. There is no sign-up, and there is no field for your name, email, account numbers or other personal information. Close the tab and the numbers are gone." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   Aileen Studio — Free Tools · Paycheck & 50/30/20 Budget Calculator
+   Single file, no external libraries.
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f2f4f6; --surface:#ffffff; --surface-2:#f7f9fb;
+  --ink:#191f28; --ink-2:#4e5968; --ink-3:#8b95a1; --line:#e5e8eb;
+  --brand:#3182f6; --brand-ink:#1b64da; --brand-weak:#e8f3ff;
+  --mint:#00b894; --mint-weak:#e6faf4; --amber:#f5a623; --amber-weak:#fff7e6;
+  --red:#f04452; --red-weak:#ffeeef;
+  --r-lg:22px; --r-md:14px; --r-sm:10px;
+  --sh:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+  --sh-sm:0 1px 3px rgba(16,24,40,.06);
+  --max:1180px;
+}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  font-size:16px;line-height:1.6;letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;line-height:1.25;letter-spacing:-.025em}
+p{margin:0}
+a{color:var(--brand-ink);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit;cursor:pointer}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ── Header ─────────────────────────────────────────── */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line)}
+.head-in{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:var(--ink);letter-spacing:-.03em}
+.brand:hover{text-decoration:none}
+.brand .mark{width:28px;height:28px;border-radius:9px;background:linear-gradient(140deg,var(--brand),#4f9cff);display:grid;place-items:center;flex:0 0 auto}
+.head-nav{display:flex;gap:4px;margin-left:auto}
+.head-nav a{font-size:14px;font-weight:600;color:var(--ink-2);padding:8px 11px;border-radius:9px}
+.head-nav a:hover{background:var(--surface-2);color:var(--ink);text-decoration:none}
+@media(max-width:760px){.head-nav a{padding:8px 7px;font-size:13px}.head-nav a.opt{display:none}}
+
+/* ── Hero ───────────────────────────────────────────── */
+.hero{padding:44px 0 26px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--brand-weak);color:var(--brand-ink);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(0,184,148,.18)}
+.hero h1{font-size:clamp(25px,4.3vw,44px);font-weight:800;margin:18px 0 12px;word-break:keep-word}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero .sub{color:var(--ink-2);font-size:clamp(15px,1.7vw,17px);max-width:720px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink-2);box-shadow:var(--sh-sm)}
+.chip b{color:var(--ink)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15px;transition:transform .12s ease, background .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-ink);text-decoration:none}
+.btn-ghost{background:var(--surface);color:var(--ink);box-shadow:var(--sh-sm)}
+.btn-ghost:hover{background:var(--surface-2);text-decoration:none}
+.btn-sm{padding:9px 13px;font-size:13px;border-radius:10px}
+
+/* ── Ad slot ────────────────────────────────────────── */
+.ad-slot{margin:22px 0}
+.ad-box{border:1px dashed #cfd6de;border-radius:var(--r-md);background:repeating-linear-gradient(45deg,#fbfcfd,#fbfcfd 10px,#f7f9fb 10px,#f7f9fb 20px);color:var(--ink-3);font-size:12px;text-align:center;padding:16px 12px;min-height:96px;display:grid;place-items:center;gap:4px}
+.ad-box span{font-weight:700;letter-spacing:.02em}
+.ad-box small{font-size:11px;color:#a8b1bd}
+
+/* ── Sections ───────────────────────────────────────── */
+.section{padding:34px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(21px,2.6vw,27px);font-weight:800}
+.section-head p{color:var(--ink-2);font-size:14.5px;margin-top:6px;max-width:740px}
+.h2-step{display:flex;align-items:center;gap:10px}
+.step{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--brand-weak);color:var(--brand-ink);font-size:13px;font-weight:800;flex:0 0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh)}
+
+/* ── Calculator layout ──────────────────────────────── */
+.calc-grid{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px;align-items:start}
+.calc-grid > *{min-width:0}
+@media(max-width:960px){.calc-grid{grid-template-columns:1fr}}
+.panel{padding:22px}
+.panel.sticky{position:sticky;top:78px}
+@media(max-width:960px){.panel.sticky{position:static}}
+
+/* ── Form ───────────────────────────────────────────── */
+.segmented{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:5px}
+.segmented button{border:0;background:transparent;border-radius:9px;padding:9px 4px;font-size:12.5px;font-weight:700;color:var(--ink-3);line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.segmented button small{display:block;font-weight:600;color:var(--ink-3);font-size:11px}
+.segmented button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--sh-sm)}
+.segmented button[aria-pressed="true"] small{color:var(--ink-2)}
+.field{margin-top:18px}
+.field:first-child{margin-top:0}
+.field > label,.field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink-2);margin-bottom:8px}
+.field-label b{color:var(--ink)}
+.hint{font-weight:500;color:var(--ink-3);font-size:12px}
+.input-row{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;transition:border .15s, background .15s}
+.input-row:focus-within{border-color:var(--brand);background:#fff}
+.input-row input{flex:1;min-width:0;border:0;background:transparent;font-size:17px;font-weight:800;color:var(--ink);outline:0;padding:0;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.input-row .unit{font-size:13px;font-weight:700;color:var(--ink-3);flex:0 0 auto}
+input[type=range]{width:100%;margin:10px 0 2px;accent-color:var(--brand);height:22px;display:block}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:-2px;gap:6px}
+.ticks span:nth-child(2){text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.chips button{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.chips button:hover{border-color:var(--brand);color:var(--brand-ink)}
+.chips button.is-on{border-color:var(--brand);background:var(--brand-weak);color:var(--brand-ink)}
+.split-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.split-cell{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:9px 10px}
+.split-cell:focus-within{border-color:var(--brand);background:#fff}
+.split-cell label{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--ink-3);margin-bottom:3px}
+.split-cell label i{width:8px;height:8px;border-radius:3px;display:inline-block;flex:0 0 auto}
+.split-cell .pct-in{display:flex;align-items:baseline;gap:3px}
+.split-cell input{width:100%;min-width:0;border:0;background:transparent;font-size:19px;font-weight:800;color:var(--ink);outline:0;padding:0;font-variant-numeric:tabular-nums}
+.split-cell .pc{font-size:12px;font-weight:700;color:var(--ink-3)}
+.split-total{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;font-weight:700;color:var(--ink-3)}
+.split-total .ok{color:#0a6b57}
+.split-total .bad{color:#a8232e}
+.disclosure{border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:0 13px;margin-top:14px}
+.disclosure summary{list-style:none;cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2);padding:11px 0;display:flex;justify-content:space-between;gap:8px}
+.disclosure summary::-webkit-details-marker{display:none}
+.disclosure summary::after{content:"+";color:var(--ink-3);font-weight:700}
+.disclosure[open] summary::after{content:"–"}
+.disclosure .body{padding:0 0 12px;font-size:13px;color:var(--ink-2)}
+.disclosure .body .field:first-child{margin-top:4px}
+.sub-h{font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase;margin:6px 0 2px}
+
+/* ── Result panel ───────────────────────────────────── */
+.result-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.result-label{font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:.01em}
+.result-main{font-size:clamp(32px,5vw,46px);font-weight:800;letter-spacing:-.04em;line-height:1.15;margin-top:2px}
+.result-sub{color:var(--ink-2);font-size:13.5px;margin-top:6px}
+.badge{display:flex;flex-direction:column;gap:3px;padding:11px 14px;border-radius:var(--r-md);background:var(--surface-2);border:1px dashed var(--line);min-width:158px}
+.badge .tag{font-size:11px;font-weight:800;color:var(--brand-ink);background:var(--brand-weak);padding:4px 8px;border-radius:6px;align-self:flex-start}
+.badge p{font-size:12px;color:var(--ink-2);margin:0}
+.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+@media(max-width:700px){.kpi-strip{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--surface-2);border-radius:var(--r-md);padding:13px 14px}
+.kpi .k-l{font-size:12px;font-weight:600;color:var(--ink-3)}
+.kpi .k-v{font-size:18px;font-weight:800;margin-top:3px;letter-spacing:-.03em}
+.kpi .k-v small{font-size:12px;font-weight:700;color:var(--ink-3);margin-left:2px}
+.kpi .k-s{font-size:11px;color:var(--ink-3);font-weight:600;margin-top:1px}
+.bar-wrap{margin-top:22px}
+.bar-head{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;color:var(--ink-3);margin-bottom:7px}
+.bar{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),#5aa9ff);transition:width .35s ease}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.legend .sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.table-wrap{overflow-x:auto;margin-top:18px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+@media(max-width:560px){
+  table{font-size:12px}
+  th,td{padding:9px 4px;white-space:normal}
+  th:first-child,td:first-child{width:36%;word-break:keep-word}
+}
+caption{text-align:left;font-size:12.5px;color:var(--ink-3);font-weight:600;padding-bottom:6px}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--ink-3);font-weight:700;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{font-weight:800;background:var(--surface-2)}
+tr.row-hl td{background:var(--brand-weak)!important;font-weight:700}
+.notice{display:flex;gap:9px;border-radius:var(--r-md);padding:12px 14px;font-size:13px;line-height:1.55;margin-top:14px}
+.notice b{font-weight:800}
+.notice.info{background:var(--brand-weak);color:#154a9e}
+.notice.warn{background:var(--amber-weak);color:#8a5a00}
+.notice.ok{background:var(--mint-weak);color:#0a6b57}
+.notice .ico{flex:0 0 auto;font-weight:800}
+.notice a{color:inherit;text-decoration:underline}
+
+/* ── Steps / list ───────────────────────────────────── */
+.todos{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.todos li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-2);background:var(--surface-2);border-radius:var(--r-sm);padding:11px 12px;line-height:1.55}
+.todos li .n{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--ink-3);margin-top:2px}
+.todos li b{color:var(--ink)}
+
+/* ── Charts ─────────────────────────────────────────── */
+.chart-card{padding:18px 16px 12px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px;padding:0 4px}
+.chart-head h3{font-size:15px;font-weight:800}
+.chart-head span{font-size:12px;color:var(--ink-3)}
+svg.chart{width:100%;height:auto;overflow:visible}
+.chart text{font-family:inherit;font-size:11.5px;fill:var(--ink-3)}
+.chart .axis{stroke:var(--line)}
+.chart .gl{stroke:#eef1f5}
+.chart .val-line{fill:none;stroke:var(--brand);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chart .pri-line{fill:none;stroke:#9aa5b1;stroke-width:2;stroke-dasharray:5 4;stroke-linejoin:round;stroke-linecap:round}
+.chart .v-lab{font-size:11px;font-weight:700;fill:var(--ink-3)}
+.two-charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+@media(max-width:820px){.two-charts{grid-template-columns:1fr}}
+
+/* ── Picks / CTA ────────────────────────────────────── */
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+@media(max-width:880px){.picks{grid-template-columns:1fr}}
+.pick{display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-sm)}
+.pick .tag{align-self:flex-start;font-size:11px;font-weight:800;color:var(--brand-ink);background:var(--brand-weak);padding:4px 8px;border-radius:6px}
+.pick h3{font-size:16px;font-weight:800}
+.pick p{font-size:13px;color:var(--ink-2);flex:1}
+.pick .go{font-size:13px;font-weight:800;color:var(--brand-ink)}
+.cta-card{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:24px;border-radius:var(--r-lg);background:linear-gradient(140deg,#132a44,#0d1f33);color:#fff;box-shadow:var(--sh)}
+.cta-card .txt{max-width:640px}
+.cta-card .eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#d2b26c;margin-bottom:6px}
+.cta-card h3{font-size:clamp(19px,2.4vw,24px);font-weight:800;color:#fff}
+.cta-card p{font-size:13.5px;color:#c6d2e0;margin-top:6px;line-height:1.6}
+.cta-card .btn{margin-top:14px}
+.cta-card .btn-gold{background:#d2b26c;color:#132a44}
+.cta-card .btn-gold:hover{background:#e0c589;text-decoration:none}
+.cta-card .price{font-size:14px;font-weight:800;color:#d2b26c;margin-left:4px}
+.affiliate-note{margin-top:14px;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+
+/* ── Rules table / FAQ ──────────────────────────────── */
+.table-plain{font-size:13px}
+.table-plain th,.table-plain td{text-align:left;white-space:normal;padding:11px 12px;vertical-align:top}
+.table-plain td:first-child{font-weight:700;color:var(--ink);width:34%}
+.table-plain tr:nth-child(even) td{background:var(--surface-2)}
+.faq{display:grid;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:0 16px;box-shadow:var(--sh-sm)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:14.5px;padding:15px 22px 15px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:13px;font-size:18px;color:var(--ink-3);font-weight:600}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 0 16px;font-size:14px;color:var(--ink-2);line-height:1.65}
+.faq .a p + p{margin-top:8px}
+
+/* ── Footer ─────────────────────────────────────────── */
+.site-foot{margin-top:40px;border-top:1px solid var(--line);background:#fff}
+.foot-in{padding:28px 0 40px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3);line-height:1.7}
+.foot-in a{color:var(--ink-2);font-weight:600}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+.disclaimer{font-size:12px;color:var(--ink-3);line-height:1.7;margin-top:16px;background:var(--surface-2);border-radius:var(--r-md);padding:14px 16px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt18{margin-top:18px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media print{
+  .site-head,.ad-slot,.hero-cta,.picks,.site-foot,.btn,.hero-chips,.js-noprint{display:none!important}
+  body{background:#fff;font-size:12pt}
+  .card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}
+  .calc-grid{grid-template-columns:1fr!important;gap:10px}
+  #calc-form{display:none!important}
+  details.disclosure{display:none!important}
+  .hero{padding:0 0 10px}
+  .hero h1{font-size:20pt}
+  .hero .sub{display:none}
+  .section{padding:10px 0}
+  .two-charts{grid-template-columns:1fr 1fr;gap:8px}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="paycheck-calculator.html">
+      <span class="mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 16l4.5-5 3.5 3L20 6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      Aileen Studio · Free Tools
+    </a>
+    <nav class="head-nav" aria-label="Main menu">
+      <a href="#calc">Calculator</a>
+      <a href="#how">How to use it</a>
+      <a href="#debt">Debt payoff</a>
+      <a href="#faq" class="opt">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ══════════════ Hero ══════════════ -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Free · No sign-up · Nothing saved</span>
+      <h1>Paycheck &amp; <em>50/30/20</em> Budget Calculator</h1>
+      <p class="sub">Enter your take-home pay — monthly, twice a month, or every two weeks — and see <b>needs, wants and your future</b> split per paycheck, per month and per year. Use the classic 50/30/20 or set your own split, then choose how much of your future goes to <b>savings</b> and how much to <b>extra debt payoff</b>. Everything runs in your browser; nothing is sent anywhere.</p>
+      <div class="hero-chips">
+        <span class="chip">Needs <b>50%</b> · Wants <b>30%</b> · Future <b>20%</b></span>
+        <span class="chip">Biweekly = <b>26</b> paychecks a year</span>
+        <span class="chip">Sinking fund per <b>paycheck</b></span>
+        <span class="chip">Debt-free date <b>included</b></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#calc">Open the calculator</a>
+        <a class="btn btn-ghost" href="guides/paycheck-budget-system.html">Read Guide 02</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <!-- ── Ad slot: top ───────────────────────────────────────────
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1669409135982699"
+              data-ad-slot="7777777777" data-ad-format="auto" data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    ───────────────────────────────────────────────────────────── -->
+    <div class="ad-slot ad-slot-top" aria-hidden="true">
+      <div class="ad-box"><span>Advertisement · Top</span><small>Google AdSense slot (data-ad-slot="7777777777")</small></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 1. Calculator ══════════════ -->
+  <section class="section" id="calc">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="h2-step"><span class="step">1</span><span>Split your paycheck</span></h2>
+          <p>Start with your take-home pay (after tax and deductions) for <b>one paycheck</b>, pick how often you are paid, and adjust the split. The numbers update as you type.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Input -->
+        <form class="card panel" id="calc-form" onsubmit="return false">
+          <div class="field">
+            <label for="in-pay">Take-home pay per paycheck <span class="hint" id="pay-hint">$50,400 a year</span></label>
+            <div class="input-row">
+              <input id="in-pay" type="text" inputmode="decimal" autocomplete="off" value="2,100" class="js-in" data-k="pay" data-dec="0" aria-describedby="pay-hint">
+              <span class="unit">USD</span>
+            </div>
+            <input type="range" class="js-range" data-k="pay" min="200" max="10000" step="50" value="2100" aria-label="Take-home pay per paycheck slider">
+            <div class="ticks"><span>$200</span><span>$5,000</span><span>$10,000</span></div>
+            <div class="chips">
+              <button type="button" class="js-quick-pay" data-v="1500">$1,500</button>
+              <button type="button" class="js-quick-pay" data-v="2100">$2,100</button>
+              <button type="button" class="js-quick-pay" data-v="2800">$2,800</button>
+              <button type="button" class="js-quick-pay" data-v="3500">$3,500</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">How often are you paid?</span>
+            <div class="segmented" role="group" aria-label="Pay frequency">
+              <button type="button" class="js-freq" data-p="12" aria-pressed="false">Monthly<small>12 / yr</small></button>
+              <button type="button" class="js-freq" data-p="24" aria-pressed="true">Twice a month<small>24 / yr</small></button>
+              <button type="button" class="js-freq" data-p="26" aria-pressed="false">Every two weeks<small>26 / yr</small></button>
+              <button type="button" class="js-freq" data-p="52" aria-pressed="false">Weekly<small>52 / yr</small></button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field-label">Your split <span class="hint">per paycheck</span></span>
+            <div class="split-grid">
+              <div class="split-cell">
+                <label for="in-needs"><i style="background:#3182f6"></i>Needs</label>
+                <div class="pct-in"><input id="in-needs" type="text" inputmode="numeric" autocomplete="off" value="50" class="js-in" data-k="needs" data-dec="0"><span class="pc">%</span></div>
+              </div>
+              <div class="split-cell">
+                <label for="in-wants"><i style="background:#f5a623"></i>Wants</label>
+                <div class="pct-in"><input id="in-wants" type="text" inputmode="numeric" autocomplete="off" value="30" class="js-in" data-k="wants" data-dec="0"><span class="pc">%</span></div>
+              </div>
+              <div class="split-cell">
+                <label for="in-future"><i style="background:#00b894"></i>Future</label>
+                <div class="pct-in"><input id="in-future" type="text" inputmode="numeric" autocomplete="off" value="20" class="js-in" data-k="future" data-dec="0"><span class="pc">%</span></div>
+              </div>
+            </div>
+            <div class="split-total"><span>Total allocated</span><span id="split-sum">100%</span></div>
+            <div class="chips" role="group" aria-label="Split presets">
+              <button type="button" class="js-preset is-on" data-n="50" data-w="30" data-f="20">50/30/20</button>
+              <button type="button" class="js-preset" data-n="60" data-w="20" data-f="20">60/20/20</button>
+              <button type="button" class="js-preset" data-n="70" data-w="20" data-f="10">70/20/10</button>
+              <button type="button" class="js-preset" data-n="80" data-w="10" data-f="10">80/10/10</button>
+            </div>
+            <p class="hint mt8">If fixed needs run past 50%, protect the savings share first and let wants take the difference. A split you keep beats a perfect one you abandon.</p>
+          </div>
+
+          <details class="disclosure" open>
+            <summary>Debt payoff &amp; savings split</summary>
+            <div class="body">
+              <div class="field">
+                <label for="in-debt">Credit card / debt balance <span class="hint">total</span></label>
+                <div class="input-row">
+                  <input id="in-debt" type="text" inputmode="decimal" autocomplete="off" value="4,200" class="js-in" data-k="debtBalance" data-dec="0">
+                  <span class="unit">USD</span>
+                </div>
+                <input type="range" class="js-range" data-k="debtBalance" min="0" max="30000" step="100" value="4200" aria-label="Debt balance slider">
+              </div>
+              <div class="field">
+                <label for="in-apr">Interest rate (APR)</label>
+                <div class="input-row">
+                  <input id="in-apr" type="text" inputmode="decimal" autocomplete="off" value="22.99" class="js-in" data-k="debtApr" data-dec="2">
+                  <span class="unit">%</span>
+                </div>
+                <input type="range" class="js-range" data-k="debtApr" min="0" max="36" step="0.01" value="22.99" aria-label="APR slider">
+              </div>
+              <div class="field">
+                <label for="in-min">Minimum monthly payment</label>
+                <div class="input-row">
+                  <input id="in-min" type="text" inputmode="decimal" autocomplete="off" value="105" class="js-in" data-k="debtMin" data-dec="0">
+                  <span class="unit">USD</span>
+                </div>
+                <input type="range" class="js-range" data-k="debtMin" min="0" max="1000" step="5" value="105" aria-label="Minimum payment slider">
+              </div>
+              <div class="field">
+                <label for="in-debtshare">Share of Future sent to extra debt <span class="hint" id="debtshare-hint">50%</span></label>
+                <div class="input-row">
+                  <input id="in-debtshare" type="text" inputmode="numeric" autocomplete="off" value="50" class="js-in" data-k="debtShare" data-dec="0">
+                  <span class="unit">%</span>
+                </div>
+                <input type="range" class="js-range" data-k="debtShare" min="0" max="100" step="5" value="50" aria-label="Debt share slider">
+                <p class="hint mt8">The rest of the Future bucket goes to savings. Move it toward 100% to attack a high-rate balance first; keep a starter emergency fund.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="disclosure">
+            <summary>Irregular costs (sinking fund)</summary>
+            <div class="body">
+              <div class="field">
+                <label for="in-irregular">Irregular costs per year <span class="hint">insurance, gifts, repairs, holidays</span></label>
+                <div class="input-row">
+                  <input id="in-irregular" type="text" inputmode="decimal" autocomplete="off" value="3,600" class="js-in" data-k="irregular" data-dec="0">
+                  <span class="unit">USD</span>
+                </div>
+                <input type="range" class="js-range" data-k="irregular" min="0" max="20000" step="100" value="3600" aria-label="Irregular yearly costs slider">
+                <p class="hint mt8">Divide the yearly total by the number of paychecks and set that aside every payday. A $3,600 total is $150 per biweekly paycheck.</p>
+              </div>
+            </div>
+          </details>
+
+          <div class="hero-cta mt18 js-noprint">
+            <button type="button" class="btn btn-ghost btn-sm js-print">Print / Save as PDF</button>
+          </div>
+        </form>
+
+        <!-- Results -->
+        <div>
+          <div class="card panel" aria-live="polite">
+            <div class="result-top">
+              <div style="min-width:0">
+                <div class="result-label">Future bucket per paycheck</div>
+                <div class="result-main num" id="res-future">—</div>
+                <div class="result-sub" id="res-sub">—</div>
+              </div>
+              <div class="badge">
+                <span class="tag" id="res-tag">Split 50/30/20</span>
+                <p id="res-tag-desc">—</p>
+              </div>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi"><div class="k-l">Take-home / month</div><div class="k-v num" id="kpi-monthly">—</div><div class="k-s" id="kpi-monthly-s">—</div></div>
+              <div class="kpi"><div class="k-l">Needs / month</div><div class="k-v num" id="kpi-needs">—</div><div class="k-s" id="kpi-needs-s">—</div></div>
+              <div class="kpi"><div class="k-l">Wants / month</div><div class="k-v num" id="kpi-wants">—</div><div class="k-s" id="kpi-wants-s">—</div></div>
+              <div class="kpi"><div class="k-l">Sinking fund</div><div class="k-v num" id="kpi-sink">—</div><div class="k-s" id="kpi-sink-s">per paycheck</div></div>
+            </div>
+
+            <div class="bar-wrap">
+              <div class="bar-head"><span>Where each paycheck goes</span><span id="bar-label">—</span></div>
+              <div class="bar"><i id="bar-fill" style="width:0%"></i></div>
+              <p class="hint mt8" id="bar-hint">—</p>
+            </div>
+
+            <div id="calc-notices"></div>
+
+            <div class="table-wrap">
+              <table>
+                <caption>Your split · per paycheck, per month and per year</caption>
+                <thead>
+                  <tr><th scope="col">Bucket</th><th scope="col">Share</th><th scope="col">Per paycheck</th><th scope="col">Per month</th><th scope="col">Per year</th></tr>
+                </thead>
+                <tbody id="split-rows"></tbody>
+                <tfoot id="split-foot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="two-charts">
+            <div class="card chart-card">
+              <div class="chart-head"><h3>Monthly take-home split</h3><span id="chart1-note">—</span></div>
+              <svg class="chart" id="chart-split" viewBox="0 0 520 220" role="img" aria-label="Stacked bar chart of needs, wants and future per month"></svg>
+              <div class="legend" id="legend-split">
+                <span><i style="background:#3182f6"></i>Needs</span>
+                <span><i style="background:#f5a623"></i>Wants</span>
+                <span><i style="background:#00b894"></i>Future</span>
+              </div>
+            </div>
+            <div class="card chart-card">
+              <div class="chart-head"><h3>Future bucket: savings vs extra debt</h3><span>per month</span></div>
+              <svg class="chart" id="chart-future" viewBox="0 0 520 220" role="img" aria-label="Bar chart comparing savings and extra debt payoff per month"></svg>
+              <div class="legend">
+                <span><i style="background:#00b894"></i>Savings</span>
+                <span><i style="background:#f04452"></i>Extra debt payoff</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card panel" style="margin-top:18px">
+            <h3 style="font-size:15px;font-weight:800">Three moves that make the split stick</h3>
+            <ol class="todos">
+              <li><span class="n">1</span><div><b>Move the Future slice the day after payday.</b> Transfer it to a separate savings account before any category gets spent. What never sits in checking rarely gets spent.</div></li>
+              <li><span class="n">2</span><div><b>Fund irregular costs every paycheck.</b> The sinking-fund line above is the monthly equivalent of tyres, insurance and December. Set it aside with every paycheck and the surprise stops being a credit-card month.</div></li>
+              <li><span class="n">3</span><div><b>If needs run over 50%, shrink wants first — not savings.</b> A 60/20/20 split you actually keep beats a perfect 50/30/20 you abandon in week two.</div></li>
+            </ol>
+            <div class="notice info">
+              <span class="ico">i</span>
+              <div><b>Paid every two weeks?</b> 26 paychecks over 12 months leaves two months a year with three paychecks. Those two "extra" paychecks are the easiest place to fund a sinking fund or make one larger debt payment. See <a href="#faq">the FAQ</a> below.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">
+      <div class="ad-box"><span>Advertisement · Middle</span><small>Google AdSense slot (data-ad-slot="8888888888")</small></div>
+    </div>
+  </div>
+
+  <!-- ══════════════ 2. Debt payoff ══════════════ -->
+  <section class="section" id="debt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2 class="h2-step"><span class="step">2</span><span>Debt payoff: minimum vs. with extra</span></h2>
+          <p>The same Future bucket, put to work. The dashed line is paying only the minimum; the solid line adds the extra debt share you set above. Watch how much earlier the balance hits zero — and how much interest disappears.</p>
+        </div>
+      </div>
+
+      <div class="calc-grid">
+        <div class="card panel">
+          <div class="result-top">
+            <div style="min-width:0">
+              <div class="result-label">Debt-free in</div>
+              <div class="result-main num" id="debt-months" style="font-size:clamp(28px,4.4vw,42px)">—</div>
+              <div class="result-sub" id="debt-sub">—</div>
+            </div>
+            <div class="badge" id="debt-badge">
+              <span class="tag" id="debt-tag">—</span>
+              <p id="debt-tag-desc">—</p>
+            </div>
+          </div>
+          <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr)">
+            <div class="kpi"><div class="k-l">Monthly payment</div><div class="k-v num" id="debt-pay">—</div><div class="k-s" id="debt-pay-s">—</div></div>
+            <div class="kpi"><div class="k-l">Interest paid</div><div class="k-v num" id="debt-int">—</div><div class="k-s" id="debt-int-s">—</div></div>
+            <div class="kpi"><div class="k-l">Interest saved</div><div class="k-v num" id="debt-saved">—</div><div class="k-s">vs. minimum only</div></div>
+          </div>
+          <div id="debt-notices"></div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-head">
+            <h3>Remaining balance over time</h3>
+            <span>Solid = with extra · Dashed = minimum only</span>
+          </div>
+          <svg class="chart" id="chart-debt" viewBox="0 0 560 280" role="img" aria-label="Line chart of remaining debt balance under the minimum payment and with the extra payment"></svg>
+          <div class="legend">
+            <span><i class="sw" style="background:#3182f6"></i>With extra payment</span>
+            <span><i class="sw" style="background:#9aa5b1"></i>Minimum only</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card panel" style="margin-top:18px">
+        <h3 style="font-size:15px;font-weight:800">Two ways to order extra payments</h3>
+        <div class="table-wrap">
+          <table class="table-plain">
+            <thead><tr><th>Method</th><th>How it works</th><th>Best for</th></tr></thead>
+            <tbody>
+              <tr><td>Avalanche</td><td>Every debt keeps its minimum; the extra goes to the highest-rate debt first. When it is paid off, that payment rolls onto the next.</td><td>Paying the least interest overall.</td></tr>
+              <tr><td>Snowball</td><td>Same roll, but the extra goes to the smallest balance first.</td><td>Quick wins that keep the habit going.</td></tr>
+              <tr><td>One rule above both</td><td>Do not add new charges to a card you are paying off.</td><td>Every plan.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint mt12">In a typical model stack the two orders finish within about a month of each other — what changes the outcome is the size of the extra payment, not the order.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 3. CTA ══════════════ -->
+  <section class="section" id="system">
+    <div class="wrap">
+      <div class="cta-card">
+        <div class="txt">
+          <span class="eyebrow">Paycheck Budget System · $19</span>
+          <h3>Run the plan every month with the three workbooks</h3>
+          <p>The <b>Paycheck Budget Spreadsheet</b> (category plan, fixed-cost calendar, sinking funds, 12-month log, dashboard), the <b>Savings Challenge Tracker</b> (52 weeks, six goals) and the <b>Debt Payoff Planner</b> (up to six debts, snowball vs avalanche, what-if extra payments) — plus a 12-page guide. Works in Excel, Google Sheets and Numbers. No macros, no sign-in, no bank connection.</p>
+          <a class="btn btn-gold" href="https://highleap.gumroad.com/l/paycheck-budget?utm_source=calculator&amp;utm_medium=tool&amp;utm_campaign=paycheck-calculator" rel="noopener">See the Paycheck Budget System → <span class="price">$19</span></a>
+        </div>
+        <div style="min-width:200px;text-align:right">
+          <div style="font-size:13px;color:#c6d2e0;line-height:1.7">
+            <div><b style="color:#fff">3 Excel workbooks</b></div>
+            <div><b style="color:#fff">12-page guide</b></div>
+            <div><b style="color:#fff">One-time $19</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="picks" style="margin-top:18px">
+        <article class="pick">
+          <span class="tag">Guide 02</span>
+          <h3>50/30/20 vs Zero-Based Budgeting</h3>
+          <p>The method behind the spreadsheet, with the paycheck calendar, sinking funds and a 20-minute monthly review — worked through on $4,200 of take-home pay.</p>
+          <a class="go" href="guides/paycheck-budget-system.html">Read the guide →</a>
+        </article>
+        <article class="pick">
+          <span class="tag">Guide 01</span>
+          <h3>How Much Do You Need for $1,000 a Month in Dividends?</h3>
+          <p>Once the paycheck plan is working, the surplus has somewhere to go. The ten-year dividend math, account order and a monthly routine.</p>
+          <a class="go" href="guides/ten-year-dividend-math.html">Read Guide 01 →</a>
+        </article>
+        <article class="pick">
+          <span class="tag">Guide 03</span>
+          <h3>Safety Stock &amp; Reorder Point Formula</h3>
+          <p>For the business side of the spreadsheet: four lead times, safety stock, reorder points, MOQ math and a supplier scorecard.</p>
+          <a class="go" href="guides/scm-inventory-control-guide.html">Read Guide 03 →</a>
+        </article>
+      </div>
+      <p class="affiliate-note">The Paycheck Budget System link goes to our Gumroad store; the free calculator and guides carry no tracking beyond the store's own referral parameter. Educational material only — not financial, tax or legal advice.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════ 4. FAQ ══════════════ -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-head"><div><h2>Frequently asked questions</h2></div></div>
+      <div class="faq">
+        <details open>
+          <summary>How do I budget a biweekly paycheck?</summary>
+          <div class="a">
+            <p>Enter the take-home amount of <b>one paycheck</b> and choose <b>Every two weeks (26 / yr)</b>. The calculator multiplies by 26 for your annual pay, divides by 12 for a monthly plan, and shows the split per paycheck.</p>
+            <p>Because 26 paychecks over 12 months leaves two extra paychecks a year, those two paychecks are the easiest place to fund sinking funds or make one larger debt payment. (Twice a month is 24 paychecks — no extra paychecks.)</p>
+          </div>
+        </details>
+        <details>
+          <summary>What is the 50/30/20 budget rule?</summary>
+          <div class="a">
+            <p>Spend <b>50%</b> of take-home pay on needs (rent, groceries, utilities, transport, insurance, minimum debt payments), <b>30%</b> on wants (dining, subscriptions, travel, hobbies), and <b>20%</b> on savings and debt above the minimum. On $4,200 a month that is $2,100 / $1,260 / $840.</p>
+            <p>It is a calibration, not a law: if fixed needs exceed 50%, protect the 20% savings share first and let wants take the difference.</p>
+          </div>
+        </details>
+        <details>
+          <summary>What if my needs are more than 50% of take-home pay?</summary>
+          <div class="a">
+            <p>Write the split your real numbers allow. If committed fixed costs are above roughly <b>55%</b>, no amount of clever categorising fixes the month — the fix is a smaller fixed cost such as housing, transport or food.</p>
+            <p>Otherwise run an honest split such as 60/20/20 (try the preset above) and keep 50/30/20 as a direction, not a document.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How much should I put toward debt versus savings?</summary>
+          <div class="a">
+            <p>Keep the debt minimums, keep a starter emergency fund, and send the rest of the Future bucket to the highest-rate debt first. On a $4,200 balance at 22.99% APR, the $105 minimum takes about 77 months and costs about $3,844 in interest; paying $525 a month clears it in 9 months for about $400 in interest.</p>
+            <p>Use the <b>debt-share</b> slider to see the trade-off: every point moved to extra debt is a point taken from savings, so the tool shows both the debt-free date and what is still going to savings.</p>
+          </div>
+        </details>
+        <details>
+          <summary>How does the sinking fund work?</summary>
+          <div class="a">
+            <p>A sinking fund is a set-aside for a cost you know is coming — tyres, the dentist, annual insurance, holidays. Take the total for the year and divide by the number of paychecks: a $3,600 total is $150 per biweekly paycheck or $300 a month.</p>
+            <p>It is separate from the emergency fund, which covers what you cannot see coming. Mixing them is how the emergency fund gets spent on tyres and is then missing when the real emergency arrives.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is my income data saved?</summary>
+          <div class="a">
+            <p>No. Every calculation runs in your browser and nothing is sent to a server. There is no sign-up, and there is no field for your name, email, account numbers or other personal information. Close the tab and the numbers are gone.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Why is the debt interest slightly different from my bank's number?</summary>
+          <div class="a">
+            <p>This calculator adds interest monthly on the remaining balance (APR ÷ 12) and applies the payment at the end of each month. Card issuers may use daily balances and different statement dates, and may round differently. Use the result to compare directions — minimum only vs. with extra — and check your statement for the exact amount.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" aria-hidden="true">
+      <div class="ad-box"><span>Advertisement · Bottom</span><small>Google AdSense slot (data-ad-slot="9999999999")</small></div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-in">
+    <div>
+      <b style="color:var(--ink)">Aileen Studio · Free Tools</b><br>
+      Free calculators and practical guides for paychecks, debt and long-term income.<br>
+      © 2026 Aileen Studio · All calculations run in your browser.
+    </div>
+    <div class="foot-links">
+      <a href="guides/paycheck-budget-system.html">Guide 02</a>
+      <a href="guides/ten-year-dividend-math.html">Guide 01</a>
+      <a href="guides/scm-inventory-control-guide.html">Guide 03</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap" style="padding:0 20px 40px">
+    <div class="notice warn"><span class="ico">!</span><div>This calculator runs with JavaScript. Please enable JavaScript in your browser settings.</div></div>
+  </div>
+</noscript>
+
+<script>
+/* ============================================================
+   0. Utilities
+   ============================================================ */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+const fmtInt = v => (isFinite(v) ? Math.round(v).toLocaleString('en-US') : '0');
+const usd = v => '$' + fmtInt(v);
+const usd2 = v => '$' + (Math.round(v * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const pct1 = v => (isFinite(v) ? (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '') : '0') + '%';
+
+function readNum(el) {
+  const v = parseFloat(String(el.value).replace(/[^0-9.\-]/g, ''));
+  return isFinite(v) ? v : 0;
+}
+function writeNum(el, v) {
+  if (document.activeElement === el) return;
+  if (el.dataset.dec === '2') el.value = (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, '');
+  else if (el.dataset.dec === '1') el.value = (Math.round(v * 10) / 10).toFixed(1);
+  else el.value = fmtInt(v);
+}
+function axisShort(v) {
+  if (v >= 1000) {
+    const k = v / 1000;
+    return '$' + (Math.abs(k - Math.round(k)) < 0.05 ? Math.round(k) : k.toFixed(1)) + 'k';
+  }
+  return '$' + Math.round(v);
+}
+function fmtMonths(m) {
+  if (!isFinite(m)) return 'Never at this payment';
+  if (m <= 0) return 'No debt';
+  const y = Math.floor(m / 12), r = m % 12;
+  if (y === 0) return m + (m === 1 ? ' month' : ' months');
+  return y + 'y' + (r ? ' ' + r + 'm' : '');
+}
+
+/* ============================================================
+   1. State & calculation
+   ============================================================ */
+const state = {
+  pay: 2100, freq: 24,
+  needs: 50, wants: 30, future: 20,
+  debtBalance: 4200, debtApr: 22.99, debtMin: 105, debtShare: 50,
+  irregular: 3600
+};
+
+function simulateBalance(balance, apr, payment, cap = 1200) {
+  if (balance <= 0) return { months: 0, interest: 0, series: [0] };
+  if (payment <= 0) return { months: Infinity, interest: Infinity, series: [balance] };
+  const r = Math.max(0, apr) / 100 / 12;
+  if (r > 0 && payment <= balance * r) return { months: Infinity, interest: Infinity, series: [balance] };
+  let bal = balance, interest = 0, months = 0;
+  const series = [balance];
+  while (bal > 0.005 && months < cap) {
+    const int = bal * r;
+    interest += int;
+    bal = bal + int - payment;
+    months++;
+    series.push(Math.max(0, bal));
+    if (bal <= 0.005) break;
+  }
+  return { months: bal <= 0.005 ? months : Infinity, interest, series };
+}
+
+function compute(s) {
+  const periods = Math.max(1, Math.round(s.freq));
+  const pay = Math.max(0, s.pay);
+  const annual = pay * periods;
+  const monthly = annual / 12;
+
+  const sumPct = s.needs + s.wants + s.future;
+  const unassigned = 100 - sumPct;
+
+  const p = {
+    needs: pay * Math.max(0, s.needs) / 100,
+    wants: pay * Math.max(0, s.wants) / 100,
+    future: pay * Math.max(0, s.future) / 100
+  };
+  const m = {
+    needs: monthly * Math.max(0, s.needs) / 100,
+    wants: monthly * Math.max(0, s.wants) / 100,
+    future: monthly * Math.max(0, s.future) / 100
+  };
+
+  const futureMonthly = m.future;
+  const debtShare = clamp(s.debtShare, 0, 100) / 100;
+  const extraDebt = Math.max(0, futureMonthly * debtShare);
+  const savings = Math.max(0, futureMonthly - extraDebt);
+
+  const sinkPerCheck = Math.max(0, s.irregular) / periods;
+  const sinkMonthly = Math.max(0, s.irregular) / 12;
+
+  const balance = Math.max(0, s.debtBalance);
+  const minPay = Math.max(0, s.debtMin);
+  const totalPay = minPay + extraDebt;
+  const base = simulateBalance(balance, s.debtApr, minPay);
+  const extra = simulateBalance(balance, s.debtApr, totalPay);
+  const intSaved = isFinite(base.interest) && isFinite(extra.interest) ? Math.max(0, base.interest - extra.interest) : null;
+
+  return {
+    periods, pay, annual, monthly, sumPct, unassigned,
+    p, m, futureMonthly, extraDebt, savings,
+    sinkPerCheck, sinkMonthly,
+    balance, minPay, totalPay, base, extra, intSaved
+  };
+}
+
+/* ============================================================
+   2. Render
+   ============================================================ */
+const COLORS = { needs: '#3182f6', wants: '#f5a623', future: '#00b894', rest: '#cfd6de' };
+
+function render() {
+  const s = state;
+  const r = compute(s);
+  const freqLabel = { 12: 'Monthly', 24: 'Twice a month', 26: 'Every two weeks', 52: 'Weekly' }[s.freq] || '';
+
+  /* Hints */
+  $('#pay-hint').textContent = usd(r.annual) + ' a year · ' + usd(r.monthly) + ' a month';
+  $('#debtshare-hint').textContent = Math.round(s.debtShare) + '%';
+
+  /* Headline */
+  $('#res-future').textContent = usd(r.p.future);
+  $('#res-sub').innerHTML = '<b>' + pct1(s.future) + '</b> of ' + usd(r.pay) + ' per paycheck → ' +
+    usd(r.m.future) + ' / month → ' + usd(r.m.future * 12) + ' / year';
+  $('#res-tag').textContent = 'Split ' + s.needs + '/' + s.wants + '/' + s.future;
+  $('#res-tag-desc').textContent = freqLabel + ' · ' + r.periods + ' paychecks / yr';
+
+  /* KPI */
+  $('#kpi-monthly').textContent = usd(r.monthly);
+  $('#kpi-monthly-s').textContent = freqLabel + ' · ' + usd(r.pay) + ' per paycheck';
+  $('#kpi-needs').textContent = usd(r.m.needs);
+  $('#kpi-needs-s').textContent = pct1(s.needs) + ' of take-home';
+  $('#kpi-wants').textContent = usd(r.m.wants);
+  $('#kpi-wants-s').textContent = pct1(s.wants) + ' of take-home';
+  $('#kpi-sink').textContent = usd(r.sinkPerCheck);
+  $('#kpi-sink-s').textContent = usd(r.sinkMonthly) + ' / month';
+
+  /* Split sum */
+  const sumEl = $('#split-sum');
+  const sumOk = Math.abs(r.unassigned) < 0.05;
+  sumEl.textContent = Math.round(r.sumPct) + '%' + (sumOk ? '' : (r.unassigned > 0 ? ' · ' + pct1(r.unassigned) + ' unassigned' : ' · ' + pct1(-r.unassigned) + ' over'));
+  sumEl.className = sumOk ? 'ok' : 'bad';
+
+  /* Stacked bar (per paycheck proportions) */
+  const totalPct = Math.max(100, r.sumPct);
+  const segs = [
+    ['needs', Math.max(0, s.needs), usd(r.p.needs)],
+    ['wants', Math.max(0, s.wants), usd(r.p.wants)],
+    ['future', Math.max(0, s.future), usd(r.p.future)]
+  ];
+  if (r.unassigned > 0.05) segs.push(['rest', r.unassigned, 'unassigned ' + usd(r.pay * r.unassigned / 100)]);
+  $('#bar-fill').style.width = Math.min(100, r.sumPct) + '%';
+  $('#bar-label').textContent = 'Future: ' + usd(r.p.future) + ' per paycheck';
+  $('#bar-hint').innerHTML = 'Needs ' + usd(r.p.needs) + ' · Wants ' + usd(r.p.wants) + ' · Future ' + usd(r.p.future) + ' per ' + freqLabel.toLowerCase() + ' paycheck' +
+    (sumOk ? '' : ' — split adds up to ' + Math.round(r.sumPct) + '%.');
+
+  /* Notices */
+  const notes = [];
+  if (!sumOk) {
+    notes.push('<div class="notice warn"><span class="ico">!</span><div>Your split adds up to <b>' + Math.round(r.sumPct) + '%</b>. ' +
+      (r.unassigned > 0 ? pct1(r.unassigned) + ' of every paycheck has no job yet.' : pct1(-r.unassigned) + ' is assigned more than once.') +
+      ' Adjust the three shares so every dollar has one job.</div></div>');
+  }
+  if (s.needs > 55) {
+    notes.push('<div class="notice warn"><span class="ico">!</span><div>Needs take <b>' + pct1(s.needs) + '</b> of take-home pay — above roughly 55%. No amount of clever categorising fixes the month; look at the three largest fixed lines (housing, transport, food) first.</div></div>');
+  }
+  if (r.sinkMonthly > r.futureMonthly && r.futureMonthly > 0) {
+    notes.push('<div class="notice warn"><span class="ico">!</span><div>Your sinking fund (<b>' + usd(r.sinkMonthly) + ' / month</b>) is larger than the whole Future bucket (' + usd(r.futureMonthly) + ' / month). Carve the sinking fund out of Needs too, or lower the yearly irregular cost assumption.</div></div>');
+  }
+  if (s.freq === 26) {
+    const three = 2; // two months per year have three biweekly paychecks
+    notes.push('<div class="notice info"><span class="ico">i</span><div><b>Biweekly paychecks:</b> 26 paychecks over 12 months leaves two months a year with three paychecks. Treat those two as bonus paychecks for sinking funds or debt rather than lifestyle.</div></div>');
+  }
+  if (s.freq === 24) {
+    notes.push('<div class="notice info"><span class="ico">i</span><div><b>Twice a month:</b> 24 paychecks — each one is one twelfth of half your monthly plan, and no month gets an extra paycheck.</div></div>');
+  }
+  if (r.unassigned >= -0.05 && r.sumPct > 0 && r.p.future > 0) {
+    notes.push('<div class="notice ok"><span class="ico">✓</span><div>Per month: <b>' + usd(r.futureMonthly) + '</b> to the Future bucket → <b>' + usd(r.savings) + '</b> savings and <b>' + usd(r.extraDebt) + '</b> extra debt payoff' + (r.balance > 0 ? ' · debt-free in <b>' + fmtMonths(r.extra.months) + '</b>' : '') + '.</div></div>');
+  }
+  $('#calc-notices').innerHTML = notes.join('');
+
+  /* Split table */
+  const rows = [
+    ['Needs', s.needs, r.p.needs, r.m.needs],
+    ['Wants', s.wants, r.p.wants, r.m.wants],
+    ['Future', s.future, r.p.future, r.m.future]
+  ];
+  let html = rows.map(row =>
+    '<tr><td>' + row[0] + '</td><td class="num">' + pct1(row[1]) + '</td><td class="num">' + usd(row[2]) + '</td><td class="num">' + usd(row[3]) + '</td><td class="num">' + usd(row[3] * 12) + '</td></tr>'
+  ).join('');
+  if (r.unassigned > 0.05) {
+    html += '<tr><td>Unassigned</td><td class="num">' + pct1(r.unassigned) + '</td><td class="num">' + usd(r.pay * r.unassigned / 100) + '</td><td class="num">' + usd(r.monthly * r.unassigned / 100) + '</td><td class="num">' + usd(r.monthly * r.unassigned / 100 * 12) + '</td></tr>';
+  }
+  $('#split-rows').innerHTML = html;
+  $('#split-foot').innerHTML = '<tr><td>Total</td><td class="num">' + Math.round(r.sumPct) + '%</td><td class="num">' + usd(r.pay) + '</td><td class="num">' + usd(r.monthly) + '</td><td class="num">' + usd(r.annual) + '</td></tr>';
+
+  drawSplitChart(r);
+  drawFutureChart(r);
+  renderDebt(r);
+  drawDebtChart(r);
+}
+
+function drawSplitChart(r) {
+  const svg = $('#chart-split');
+  const W = 520, H = 220, L = 16, R = 16, barY = 62, barH = 46;
+  const totalPct = Math.max(100, r.sumPct);
+  const usable = W - L - R;
+  const segs = [
+    { key: 'needs', label: 'Needs', pct: Math.max(0, state.needs), amt: r.p.needs, color: COLORS.needs },
+    { key: 'wants', label: 'Wants', pct: Math.max(0, state.wants), amt: r.p.wants, color: COLORS.wants },
+    { key: 'future', label: 'Future', pct: Math.max(0, state.future), amt: r.p.future, color: COLORS.future }
+  ];
+  if (r.unassigned > 0.05) segs.push({ key: 'rest', label: 'Unassigned', pct: r.unassigned, amt: r.pay * r.unassigned / 100, color: COLORS.rest });
+
+  let out = '';
+  out += '<text class="v-lab" x="' + L + '" y="26">Per paycheck · ' + usd(r.pay) + ' take-home</text>';
+  let x = L;
+  const gap = segs.filter(s => s.pct > 0).length > 1 ? 3 : 0;
+  segs.forEach((sg, i) => {
+    if (sg.pct <= 0) return;
+    const w = usable * (sg.pct / totalPct);
+    const ww = Math.max(1, w - gap);
+    out += '<rect x="' + x.toFixed(1) + '" y="' + barY + '" width="' + ww.toFixed(1) + '" height="' + barH + '" rx="7" fill="' + sg.color + '"/>';
+    if (w > 54) {
+      out += '<text x="' + (x + ww / 2).toFixed(1) + '" y="' + (barY + 20) + '" text-anchor="middle" fill="#fff" font-weight="800" style="font-size:12px">' + pct1(sg.pct) + '</text>';
+      out += '<text x="' + (x + ww / 2).toFixed(1) + '" y="' + (barY + 36) + '" text-anchor="middle" fill="#fff" style="font-size:11px">' + usd(sg.amt) + '</text>';
+    }
+    x += w;
+  });
+
+  /* labels below */
+  let lx = L;
+  segs.forEach((sg) => {
+    if (sg.pct <= 0) return;
+    const w = usable * (sg.pct / totalPct);
+    if (w > 44) {
+      out += '<text class="v-lab" x="' + (lx + w / 2).toFixed(1) + '" y="' + (barY + barH + 20) + '" text-anchor="middle">' + sg.label + '</text>';
+      out += '<text class="v-lab" x="' + (lx + w / 2).toFixed(1) + '" y="' + (barY + barH + 36) + '" text-anchor="middle" style="fill:#191f28;font-weight:700">' + usd(sg.amt) + '</text>';
+    }
+    lx += w;
+  });
+
+  /* monthly line */
+  out += '<line class="gl" x1="' + L + '" y1="176" x2="' + (W - R) + '" y2="176"/>';
+  out += '<text class="v-lab" x="' + L + '" y="198">Per month: ' + usd(r.m.needs) + ' needs · ' + usd(r.m.wants) + ' wants · ' + usd(r.m.future) + ' future</text>';
+  svg.innerHTML = out;
+  $('#chart1-note').textContent = usd(r.monthly) + ' / month';
+}
+
+function drawFutureChart(r) {
+  const svg = $('#chart-future');
+  const W = 520, H = 220, L = 24, R = 24, baseY = 172, maxH = 112;
+  const a = r.savings, b = r.extraDebt;
+  const max = Math.max(a, b, 1);
+  const bw = 92, gap = 76;
+  const x1 = W / 2 - gap - bw, x2 = W / 2 + gap;
+  const h1 = a > 0 ? Math.max(3, (a / max) * maxH) : 0;
+  const h2 = b > 0 ? Math.max(3, (b / max) * maxH) : 0;
+
+  let out = '';
+  out += '<line class="axis" x1="' + L + '" y1="' + baseY + '" x2="' + (W - R) + '" y2="' + baseY + '"/>';
+  out += '<text class="v-lab" x="' + L + '" y="20">Future bucket: ' + usd(r.futureMonthly) + ' / month</text>';
+  out += '<rect x="' + (x1 - bw / 2) + '" y="' + (baseY - h1) + '" width="' + bw + '" height="' + h1 + '" rx="8" fill="#00b894"/>';
+  out += '<text x="' + x1 + '" y="' + (baseY - h1 - 9) + '" text-anchor="middle" fill="#191f28" font-weight="800">' + usd(a) + '</text>';
+  out += '<text class="v-lab" x="' + x1 + '" y="' + (baseY + 20) + '" text-anchor="middle">Savings</text>';
+  out += '<text class="v-lab" x="' + x1 + '" y="' + (baseY + 36) + '" text-anchor="middle">' + (state.debtShare < 100 ? pct1(100 - state.debtShare) + ' of Future' : '—') + '</text>';
+
+  out += '<rect x="' + (x2 - bw / 2) + '" y="' + (baseY - h2) + '" width="' + bw + '" height="' + h2 + '" rx="8" fill="#f04452"/>';
+  out += '<text x="' + x2 + '" y="' + (baseY - h2 - 9) + '" text-anchor="middle" fill="#191f28" font-weight="800">' + usd(b) + '</text>';
+  out += '<text class="v-lab" x="' + x2 + '" y="' + (baseY + 20) + '" text-anchor="middle">Extra debt</text>';
+  out += '<text class="v-lab" x="' + x2 + '" y="' + (baseY + 36) + '" text-anchor="middle">' + pct1(state.debtShare) + ' of Future</text>';
+
+  svg.innerHTML = out;
+}
+
+function renderDebt(r) {
+  const extra = r.extra, base = r.base;
+  const hasDebt = r.balance > 0;
+
+  if (!hasDebt) {
+    const warn = r.futureMonthly <= 0;
+    $('#debt-notices').innerHTML = '<div class="notice ' + (warn ? 'warn' : 'info') + '"><span class="ico">' + (warn ? '!' : 'i') + '</span><div>' +
+      (warn ? 'Set the Future share above 0% to build savings or pay extra debt.'
+            : 'No debt balance is entered, so there is nothing to amortise. The calculator still splits your paycheck and shows the sinking fund.') +
+      '</div></div>';
+    $('#debt-months').textContent = 'No debt';
+    $('#debt-sub').textContent = 'Enter a balance in the calculator to plan a payoff date.';
+    $('#debt-tag').textContent = 'Debt-free';
+    $('#debt-tag-desc').textContent = 'Nothing to pay off';
+    $('#debt-pay').textContent = '$0';
+    $('#debt-pay-s').textContent = 'minimum + extra';
+    $('#debt-int').textContent = '$0';
+    $('#debt-int-s').textContent = 'total interest';
+    $('#debt-saved').textContent = '$0';
+    return;
+  }
+
+  if (!isFinite(extra.months)) {
+    $('#debt-months').textContent = 'Never at this payment';
+    $('#debt-sub').textContent = 'The payment (' + usd(r.totalPay) + ' / month) does not cover the interest at ' + r.debtApr + '% APR.';
+  } else {
+    $('#debt-months').textContent = fmtMonths(extra.months);
+    $('#debt-sub').innerHTML = 'Paying <b>' + usd(r.totalPay) + ' / month</b> (' + usd(r.minPay) + ' minimum + ' + usd(r.extraDebt) + ' extra) on ' + usd(r.balance) + ' at ' + r.debtApr + '% APR.';
+  }
+
+  const badge = $('#debt-badge');
+  if (!isFinite(base.months)) {
+    $('#debt-tag').textContent = 'Minimum never clears';
+    $('#debt-tag-desc').textContent = 'Increase the payment to outrun interest';
+  } else {
+    const monthsSaved = isFinite(extra.months) ? Math.max(0, base.months - extra.months) : null;
+    $('#debt-tag').textContent = isFinite(extra.months) ? (monthsSaved + ' months sooner') : 'Minimum only';
+    $('#debt-tag-desc').innerHTML = 'Minimum only: <b>' + fmtMonths(base.months) + '</b>';
+  }
+
+  $('#debt-pay').textContent = usd(r.totalPay);
+  $('#debt-pay-s').textContent = usd(r.minPay) + ' min + ' + usd(r.extraDebt) + ' extra';
+  $('#debt-int').textContent = isFinite(extra.interest) ? usd(extra.interest) : '—';
+  $('#debt-int-s').textContent = isFinite(base.interest) ? 'vs ' + usd(base.interest) + ' at minimum' : 'minimum never clears';
+  $('#debt-saved').textContent = r.intSaved === null ? '—' : usd(r.intSaved);
+
+  const notes = [];
+  if (isFinite(extra.months) && isFinite(base.months)) {
+    notes.push('<div class="notice ok"><span class="ico">✓</span><div>Extra <b>' + usd(r.extraDebt) + ' / month</b> clears the balance <b>' + (base.months - extra.months) + ' months sooner</b> and saves <b>' + usd(r.intSaved) + '</b> in interest.</div></div>');
+  }
+  if (r.extraDebt <= 0) {
+    notes.push('<div class="notice info"><span class="ico">i</span><div>No extra debt share is set, so this projection is the minimum-payment line only. Raise <b>Share of Future sent to extra debt</b> above 0% to see the difference.</div></div>');
+  }
+  if (!isFinite(base.months) && isFinite(extra.months)) {
+    notes.push('<div class="notice warn"><span class="ico">!</span><div>The minimum payment alone does <b>not cover the monthly interest</b>, so the balance would never clear. The extra share is what makes the payoff possible — keep it.</div></div>');
+  }
+  if (!isFinite(extra.months)) {
+    notes.push('<div class="notice warn"><span class="ico">!</span><div>At ' + usd(r.totalPay) + ' a month the balance does not outrun interest. Increase the minimum or the debt share, or call the lender about a hardship arrangement.</div></div>');
+  }
+  if (r.balance > 0 && r.extraDebt > 0 && r.savings < 100) {
+    notes.push('<div class="notice info"><span class="ico">i</span><div>Savings receives <b>' + usd(r.savings) + ' / month</b> while debt gets the extra ' + usd(r.extraDebt) + '. A starter emergency fund (about one month of needs, then three) comes before aggressive payoff.</div></div>');
+  }
+  $('#debt-notices').innerHTML = notes.join('');
+}
+
+function drawDebtChart(r) {
+  const svg = $('#chart-debt');
+  if (!svg) return;
+  const W = 560, H = 280, L = 52, R = 16, T = 20, B = 34;
+
+  if (r.balance <= 0) {
+    svg.innerHTML = '<text x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle">Enter a debt balance to see the payoff curve</text>';
+    return;
+  }
+
+  const baseSeries = r.base.series;
+  const extraSeries = r.extra.series;
+  const maxMonths = Math.max(
+    isFinite(r.base.months) ? baseSeries.length - 1 : 120,
+    isFinite(r.extra.months) ? extraSeries.length - 1 : 120,
+    1
+  );
+
+  /* If baseline never clears, show 120 months of it growing */
+  function cappedSeries(series, months) {
+    if (isFinite(months)) return series;
+    // recalc for 120 months
+    const bal = r.balance, rate = Math.max(0, r.debtApr) / 100 / 12;
+    const pay = r.minPay;
+    const arr = [bal];
+    let b = bal;
+    for (let i = 1; i <= 120; i++) { b = b + b * rate - pay; arr.push(Math.max(0, b)); }
+    return arr;
+  }
+  const bSer = cappedSeries(baseSeries, r.base.months);
+  const eSer = cappedSeries(extraSeries, r.extra.months);
+  const span = Math.max(maxMonths, bSer.length - 1, eSer.length - 1, 1);
+  const maxBal = Math.max(...bSer, ...eSer, 1);
+  const yTop = niceCeil(maxBal);
+
+  const plotW = W - L - R, plotH = H - T - B;
+  const X = m => L + (m / span) * plotW;
+  const Y = v => T + (1 - v / yTop) * plotH;
+
+  let out = '';
+  const steps = 4;
+  for (let i = 0; i <= steps; i++) {
+    const v = yTop * i / steps;
+    out += '<line class="gl" x1="' + L + '" y1="' + Y(v).toFixed(1) + '" x2="' + (W - R) + '" y2="' + Y(v).toFixed(1) + '"/>';
+    out += '<text class="v-lab" x="' + (L - 8) + '" y="' + (Y(v) + 4).toFixed(1) + '" text-anchor="end">' + axisShort(v) + '</text>';
+  }
+  out += '<line class="axis" x1="' + L + '" y1="' + Y(0) + '" x2="' + (W - R) + '" y2="' + Y(0) + '"/>';
+
+  /* x labels */
+  const xLabelCount = 4;
+  for (let i = 0; i <= xLabelCount; i++) {
+    const m = Math.round(span * i / xLabelCount);
+    out += '<text class="v-lab" x="' + X(m).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + (m === 0 ? '0' : m + 'm') + '</text>';
+  }
+
+  const path = arr => arr.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ');
+  out += '<path d="' + path(bSer) + '" class="pri-line"/>';
+  out += '<path d="' + path(eSer) + '" class="val-line"/>';
+
+  if (isFinite(r.extra.months)) {
+    const m = r.extra.months;
+    out += '<circle cx="' + X(m).toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="4.5" fill="#fff" stroke="#3182f6" stroke-width="2.5"/>';
+    out += '<text class="v-lab" x="' + Math.min(X(m) + 6, W - 110).toFixed(1) + '" y="' + (Y(0) - 8).toFixed(1) + '" style="fill:#1b64da">' + fmtMonths(m) + '</text>';
+  }
+  if (isFinite(r.base.months) && r.base.months <= span * 0.95) {
+    out += '<circle cx="' + X(r.base.months).toFixed(1) + '" cy="' + Y(0).toFixed(1) + '" r="4" fill="#fff" stroke="#9aa5b1" stroke-width="2"/>';
+    out += '<text class="v-lab" x="' + X(r.base.months).toFixed(1) + '" y="' + (Y(0) - 18).toFixed(1) + '" text-anchor="end">min: ' + fmtMonths(r.base.months) + '</text>';
+  }
+  svg.innerHTML = out;
+
+  function niceCeil(v) {
+    const raw = v / 4;
+    const mag = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+    const n = raw / mag;
+    const mult = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    const step = mult * mag;
+    return Math.ceil(v / step) * step;
+  }
+}
+
+/* ============================================================
+   3. Events
+   ============================================================ */
+function syncRanges(k, v) {
+  $$('.js-range[data-k="' + k + '"]').forEach(el => { el.value = v; });
+  $$('.js-in[data-k="' + k + '"]').forEach(el => { if (el !== document.activeElement) writeNum(el, v); });
+}
+
+$$('.js-in').forEach(el => {
+  const k = el.dataset.k;
+  el.addEventListener('input', () => {
+    state[k] = readNum(el);
+    syncRanges(k, state[k]);
+    render();
+  });
+  el.addEventListener('focus', () => {
+    if (el.value !== '') el.value = String(readNum(el));
+  });
+  el.addEventListener('blur', () => writeNum(el, readNum(el)));
+});
+
+$$('.js-range').forEach(el => {
+  el.addEventListener('input', () => {
+    const k = el.dataset.k;
+    state[k] = parseFloat(el.value);
+    const inp = $('.js-in[data-k="' + k + '"]');
+    if (inp) writeNum(inp, state[k]);
+    render();
+  });
+});
+
+$$('.js-freq').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.freq = parseInt(btn.dataset.p, 10);
+    $$('.js-freq').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    render();
+  });
+});
+
+$$('.js-quick-pay').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.pay = parseFloat(btn.dataset.v);
+    syncRanges('pay', state.pay);
+    writeNum($('#in-pay'), state.pay);
+    render();
+  });
+});
+
+$$('.js-preset').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.needs = parseFloat(btn.dataset.n);
+    state.wants = parseFloat(btn.dataset.w);
+    state.future = parseFloat(btn.dataset.f);
+    syncRanges('needs', state.needs);
+    syncRanges('wants', state.wants);
+    syncRanges('future', state.future);
+    writeNum($('#in-needs'), state.needs);
+    writeNum($('#in-wants'), state.wants);
+    writeNum($('#in-future'), state.future);
+    $$('.js-preset').forEach(b => b.classList.toggle('is-on', b === btn));
+    render();
+  });
+});
+
+$$('.js-print').forEach(b => b.addEventListener('click', () => window.print()));
+
+/* Start */
+render();
+</script>
+</body>
+</html>
