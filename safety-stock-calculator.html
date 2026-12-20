@@ -966,7 +966,7 @@ function render() {
 
   const costNotes = [];
   if (s.sl === 99) {
-    costNotes.push('<div class="notice warn"><span class="ico">!</span><div>99% is the most expensive step: <b>+' + fmtInt(level90 ? curLevel.extra : 0) + ' units</b> over 90% (' + usd(curLevel.extraCash) + '). Reserve it for A items where a stockout costs more than the extra stock — not for every SKU.</div></div>');
+    costNotes.push('<div class="notice warn"><span class="ico">!</span><div>99% is the most expensive step: <b>+' + fmtInt(lv90 ? curLevel.extra : 0) + ' units</b> over 90% (' + usd(curLevel.extraCash) + '). Reserve it for A items where a stockout costs more than the extra stock — not for every SKU.</div></div>');
   } else if (s.sl === 90) {
     costNotes.push('<div class="notice info"><span class="ico">i</span><div>90% is a lean buffer — about 1 cycle in 10 may stock out. Fine for C items or make-to-order SKUs; move to 95% or higher for anything that drives sales.</div></div>');
   } else {
